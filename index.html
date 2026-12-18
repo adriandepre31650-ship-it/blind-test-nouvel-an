@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blind Test du Nouvel An</title>
+  <title>Blind Test du Nouvel An — 80s à 2020s</title>
   <style>
     :root {
-      --bg: #080c17;
-      --bg-card: #111829;
-      --bg-elev: #182238;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f5f9;
-      --muted: #98a6c0;
+      --bg: #070a14;
+      --bg-card: rgba(16, 23, 41, 0.90);
+      --bg-elev: rgba(24, 34, 58, 0.95);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f5f7fc;
+      --muted: #9aa9c6;
       --gold: #f5c85b;
-      --gold-dim: rgba(245, 200, 91, 0.16);
-      --accent: #38d9a9;
+      --gold-strong: #ffda78;
+      --gold-dim: rgba(245, 200, 91, 0.15);
+      --emerald: #38d9a9;
+      --purple: #9b87f5;
       --danger: #ff6b6b;
-      --radius: 18px;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,12 +27,30 @@
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(900px 500px at 15% -10%, rgba(245, 200, 91, 0.12), transparent 60%),
-        radial-gradient(800px 500px at 90% 0%, rgba(56, 217, 169, 0.10), transparent 55%),
+        radial-gradient(900px 520px at 12% -8%, rgba(245, 200, 91, 0.17), transparent 60%),
+        radial-gradient(850px 540px at 92% 4%, rgba(56, 217, 169, 0.12), transparent 55%),
+        radial-gradient(700px 500px at 50% 108%, rgba(155, 135, 245, 0.14), transparent 60%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Subtle festive bokeh */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 24%, rgba(255, 232, 163, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, rgba(255, 255, 255, 0.35), transparent),
+        radial-gradient(2.5px 2.5px at 46% 14%, rgba(245, 200, 91, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 67% 82%, rgba(56, 217, 169, 0.4), transparent),
+        radial-gradient(2px 2px at 81% 31%, rgba(255, 232, 163, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 91% 66%, rgba(255, 255, 255, 0.3), transparent);
+      z-index: 0;
     }
 
     button, input, select { font-family: inherit; }
@@ -38,49 +58,62 @@
     button {
       cursor: pointer;
       border: 1px solid transparent;
-      border-radius: 12px;
+      border-radius: 13px;
       font-weight: 600;
-      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
     }
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .btn-primary {
-      background: linear-gradient(135deg, #f7d57b, #eab33d);
-      color: #14120a;
-      padding: 13px 22px;
-      font-size: 0.98rem;
+      background: linear-gradient(135deg, #ffe08a, #eab034);
+      color: #161208;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(245, 200, 91, 0.25);
     }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
 
     .btn-green {
-      background: linear-gradient(135deg, #3ee0b0, #1eb98a);
-      color: #062118;
-      padding: 13px 22px;
-      font-size: 0.98rem;
+      background: linear-gradient(135deg, #43e5b4, #1bb889);
+      color: #052219;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(56, 217, 169, 0.22);
     }
+    .btn-green:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #b2a1ff, #7e68e6);
+      color: #0f0a22;
+      padding: 12px 18px;
+      font-size: 0.94rem;
+    }
+    .btn-purple:hover:not(:disabled) { filter: brightness(1.06); }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.065);
       border-color: var(--border);
       color: var(--text);
-      padding: 10px 15px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      font-size: 0.89rem;
     }
-    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.11); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); border-color: rgba(255,255,255,0.2); }
 
     .btn-danger {
       background: rgba(255, 107, 107, 0.14);
       border-color: rgba(255, 107, 107, 0.35);
-      color: #ff9c9c;
+      color: #ffa5a5;
       padding: 8px 13px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .app {
-      max-width: 1260px;
+      position: relative;
+      z-index: 1;
+      max-width: 1300px;
       margin: 0 auto;
-      padding: 20px 22px 48px;
+      padding: 18px 22px 48px;
     }
 
     /* Header */
@@ -90,126 +123,105 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 200, 91, 0.4);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 200, 91, 0.25), rgba(155, 135, 245, 0.2));
+      border: 1px solid rgba(245, 200, 91, 0.45);
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
     }
-    .brand h1 { font-size: 1.15rem; letter-spacing: -0.01em; }
+    .brand h1 {
+      font-size: 1.2rem;
+      letter-spacing: -0.015em;
+      background: linear-gradient(90deg, #fff5d6, #f5c85b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
     .brand small { color: var(--muted); font-size: 0.8rem; display: block; }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-size: 0.8rem;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #64748b;
-    }
-    .dot.ok { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+    .dot.ok { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
     .dot.warn { background: var(--gold); }
     .dot.err { background: var(--danger); }
 
-    /* Cards & Layout */
     .card {
       background: var(--bg-card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
     }
-
     .hidden { display: none !important; }
 
     /* Auth view */
     .auth-box {
-      max-width: 620px;
+      max-width: 630px;
       margin: 48px auto;
       text-align: center;
-      padding: 36px 28px;
+      padding: 40px 30px;
     }
-    .auth-box h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .auth-box h2 { font-size: 2rem; margin-bottom: 10px; }
     .auth-box p { color: var(--muted); margin-bottom: 22px; }
     .uri-box {
-      background: #0a1020;
+      background: rgba(8, 12, 24, 0.9);
       border: 1px dashed rgba(245, 200, 91, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 13px;
+      padding: 13px 15px;
       margin: 18px 0;
       text-align: left;
       font-size: 0.83rem;
     }
-    .uri-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 6px;
-    }
+    .uri-row { display: flex; gap: 8px; align-items: center; margin-top: 7px; }
     .uri-row code {
       flex: 1;
       word-break: break-all;
       color: var(--gold);
       background: rgba(255, 255, 255, 0.04);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
     }
     .alert {
       margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
       font-size: 0.86rem;
       text-align: left;
     }
-    .alert.err {
-      background: rgba(255, 107, 107, 0.14);
-      border: 1px solid rgba(255, 107, 107, 0.4);
-      color: #ffb3b3;
-    }
-    .alert.info {
-      background: rgba(245, 200, 91, 0.1);
-      border: 1px solid rgba(245, 200, 91, 0.35);
-      color: #f9dfa0;
-    }
+    .alert.err { background: rgba(255,107,107,0.14); border: 1px solid rgba(255,107,107,0.4); color: #ffb5b5; }
+    .alert.info { background: rgba(245,200,91,0.10); border: 1px solid rgba(245,200,91,0.35); color: #fae1a5; }
 
-    /* Main game grid */
+    /* Main game layout */
     .game-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+      grid-template-columns: minmax(0, 1.62fr) minmax(295px, 0.85fr);
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       .game-grid { grid-template-columns: 1fr; }
     }
 
@@ -219,141 +231,213 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .decade-badge {
-      background: var(--gold-dim);
-      color: var(--gold);
-      border: 1px solid rgba(245, 200, 91, 0.35);
+      background: linear-gradient(135deg, rgba(245,200,91,0.2), rgba(245,200,91,0.08));
+      color: var(--gold-strong);
+      border: 1px solid rgba(245, 200, 91, 0.42);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 6px 14px;
+      font-size: 0.92rem;
+      padding: 6px 15px;
       border-radius: 999px;
       letter-spacing: 0.02em;
     }
     .progress-bar {
       width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.07);
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--accent));
+      background: linear-gradient(90deg, var(--gold), var(--emerald), var(--purple));
       width: 0%;
-      transition: width 0.35s ease;
+      transition: width 0.4s ease;
     }
 
-    /* Stage */
+    /* Stage visuals: Vinyl + Timer side by side */
     .stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 16px 0 6px;
+      padding: 6px 0 4px;
+    }
+
+    .stage-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .vinyl-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: grid;
+      place-items: center;
+    }
+    .vinyl-disc {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center, #111622 0px, #111622 3px, #1a2133 4px, #111622 5px),
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 55%);
+      border: 3px solid rgba(245, 200, 91, 0.28);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      display: grid;
+      place-items: center;
+      position: relative;
+      animation: spin 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.spinning { animation-play-state: running; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .vinyl-center {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5c85b, #d89226);
+      border: 4px solid #0e1320;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #161108;
+    }
+    .vinyl-center img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .vinyl-center::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0b0f1a;
+      border: 2px solid rgba(255,255,255,0.2);
     }
 
     .timer-wrap {
       position: relative;
-      width: 210px;
-      height: 210px;
-      margin-bottom: 18px;
+      width: 186px;
+      height: 186px;
       display: grid;
       place-items: center;
     }
-    .timer-svg {
-      position: absolute;
-      inset: 0;
-      transform: rotate(-90deg);
-    }
-    .timer-bg {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.09);
-      stroke-width: 10;
-    }
+    .timer-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .timer-bg { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 10; }
     .timer-fg {
       fill: none;
       stroke: var(--gold);
       stroke-width: 10;
       stroke-linecap: round;
-      transition: stroke-dashoffset 0.15s linear, stroke 0.2s ease;
+      transition: stroke-dashoffset 0.14s linear, stroke 0.2s ease;
     }
     .timer-fg.urgent { stroke: var(--danger); }
-    .timer-fg.reveal { stroke: var(--accent); }
+    .timer-fg.reveal { stroke: var(--emerald); }
+    .timer-fg.chorus { stroke: var(--purple); }
 
-    .timer-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      z-index: 1;
-    }
-    .timer-num {
-      font-size: 3.1rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-    .timer-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+    .timer-center { display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 1; }
+    .timer-num { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+    .timer-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; }
+
+    .mystery-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 4px; }
+    .mystery-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
 
     .reveal-box {
       width: 100%;
-      background: var(--bg-elev);
-      border: 1px solid rgba(56, 217, 169, 0.35);
-      border-radius: 16px;
-      padding: 18px;
-      margin: 8px 0 18px;
+      background: linear-gradient(135deg, rgba(56,217,169,0.12), rgba(24,34,58,0.95));
+      border: 1px solid rgba(56, 217, 169, 0.42);
+      border-radius: 17px;
+      padding: 16px 18px;
+      margin: 4px 0 14px;
       display: flex;
       align-items: center;
       gap: 16px;
       text-align: left;
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .reveal-box img {
-      width: 84px;
-      height: 84px;
-      border-radius: 10px;
+      width: 82px;
+      height: 82px;
+      border-radius: 11px;
       object-fit: cover;
       background: #0d1424;
       flex-shrink: 0;
     }
-    .reveal-box h3 { font-size: 1.35rem; line-height: 1.2; margin-bottom: 4px; }
-    .reveal-box .artist { font-size: 1.05rem; color: var(--gold); font-weight: 600; }
-    .reveal-box .meta { font-size: 0.84rem; color: var(--muted); margin-top: 5px; }
+    .reveal-box h3 { font-size: 1.38rem; line-height: 1.2; margin-bottom: 3px; }
+    .reveal-box .artist { font-size: 1.06rem; color: var(--gold-strong); font-weight: 700; }
+    .reveal-box .meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
 
-    .mystery-title {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    /* Equalizer + status */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 24px;
+      margin-bottom: 10px;
     }
-    .mystery-sub {
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 15px; }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold);
+      transition: height 0.15s ease;
+    }
+    .eq-bars.active span:nth-child(1) { animation: eq 0.6s infinite alternate ease-in-out; }
+    .eq-bars.active span:nth-child(2) { animation: eq 0.45s 0.12s infinite alternate ease-in-out; background: var(--emerald); }
+    .eq-bars.active span:nth-child(3) { animation: eq 0.55s 0.25s infinite alternate ease-in-out; }
+    .eq-bars.active span:nth-child(4) { animation: eq 0.48s 0.08s infinite alternate ease-in-out; background: var(--purple); }
+    @keyframes eq { from { height: 4px; } to { height: 15px; } }
+
+    .status-line { font-size: 0.87rem; color: var(--muted); }
+    .status-line.err { color: #ff9f9f; }
+    .status-line.ok { color: var(--emerald); }
+
+    /* Live scrubber bar */
+    .live-bar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 16px;
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
-
-    .status-line {
-      font-size: 0.86rem;
-      color: var(--muted);
-      min-height: 22px;
-      margin-bottom: 12px;
-    }
-    .status-line.err { color: #ff9c9c; }
-    .status-line.ok { color: var(--accent); }
 
     .nav-row {
       display: flex;
@@ -361,52 +445,55 @@
       align-items: center;
       gap: 10px;
       width: 100%;
-      padding-top: 16px;
+      padding-top: 15px;
       border-top: 1px solid var(--border);
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .settings-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
+      gap: 11px;
       margin-top: 16px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
     .field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-bottom: 5px;
+      font-weight: 600;
     }
-    .field select, .field input[type="range"] {
-      width: 100%;
-    }
+    .field select, .field input[type="range"] { width: 100%; }
     select, input[type="text"], input[type="number"] {
       background: #0a1020;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.86rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
     }
 
-    /* Sidebar scores */
+    /* Sidebar scoreboard */
     .side-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
     }
-    .side-title h2 { font-size: 1.05rem; }
+    .side-title h2 { font-size: 1.08rem; }
 
     .team-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .team-item {
       background: var(--bg-elev);
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 12px;
+    }
+    .team-item.leader {
+      border-color: rgba(245, 200, 91, 0.5);
+      background: linear-gradient(135deg, rgba(245,200,91,0.12), rgba(24,34,58,0.95));
     }
     .team-top {
       display: flex;
@@ -415,39 +502,27 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .team-name { font-weight: 600; font-size: 0.96rem; }
-    .team-score {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-    .team-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .team-name { font-weight: 700; font-size: 0.96rem; }
+    .team-score { font-size: 1.4rem; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .team-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .team-btns button {
       flex: 1;
       min-width: 44px;
       padding: 6px 8px;
       font-size: 0.82rem;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.065);
       color: var(--text);
       border-color: var(--border);
     }
-    .team-btns button:hover { background: rgba(245, 200, 91, 0.18); border-color: rgba(245, 200, 91, 0.45); }
+    .team-btns button:hover { background: rgba(245, 200, 91, 0.2); border-color: rgba(245, 200, 91, 0.5); }
 
-    .add-team {
-      display: flex;
-      gap: 8px;
-    }
+    .add-team { display: flex; gap: 8px; }
     .add-team input { flex: 1; }
 
     .host-note {
       margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
       background: rgba(245, 200, 91, 0.08);
       border: 1px solid rgba(245, 200, 91, 0.25);
       font-size: 0.82rem;
@@ -455,25 +530,22 @@
     }
 
     .shortcuts {
-      margin-top: 14px;
+      margin-top: 13px;
       font-size: 0.77rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     kbd {
       background: rgba(255, 255, 255, 0.09);
       padding: 1px 6px;
       border-radius: 5px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text);
     }
 
-    /* Overlay screens (inter-round & podium) */
-    .overlay-panel {
-      text-align: center;
-      padding: 40px 24px;
-    }
-    .overlay-panel h2 { font-size: 2rem; margin-bottom: 8px; color: var(--gold); }
+    /* Overlay screens */
+    .overlay-panel { text-align: center; padding: 40px 24px; }
+    .overlay-panel h2 { font-size: 2.1rem; margin-bottom: 8px; color: var(--gold-strong); }
     .overlay-panel p { color: var(--muted); margin-bottom: 24px; }
     .rank-list {
       max-width: 480px;
@@ -488,40 +560,40 @@
       align-items: center;
       background: var(--bg-elev);
       border: 1px solid var(--border);
-      padding: 13px 18px;
-      border-radius: 13px;
-      font-size: 1.05rem;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 1.06rem;
       font-weight: 600;
     }
     .rank-row.first {
-      border-color: rgba(245, 200, 91, 0.6);
-      background: rgba(245, 200, 91, 0.12);
+      border-color: rgba(245, 200, 91, 0.65);
+      background: rgba(245, 200, 91, 0.14);
     }
 
-    /* Organizer Drawer / Modal */
+    /* Organizer modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 15, 0.78);
-      backdrop-filter: blur(5px);
+      background: rgba(4, 7, 15, 0.82);
+      backdrop-filter: blur(6px);
       display: grid;
       place-items: center;
       padding: 16px;
       z-index: 50;
     }
     .modal {
-      width: min(960px, 100%);
-      max-height: 88vh;
+      width: min(1060px, 100%);
+      max-height: 90vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: var(--bg-card);
+      background: #101729;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
     .modal-head {
-      padding: 18px 22px;
+      padding: 16px 22px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -529,46 +601,75 @@
       align-items: center;
       gap: 10px;
     }
+    .cal-bar {
+      padding: 12px 22px;
+      background: rgba(245, 200, 91, 0.08);
+      border-bottom: 1px solid rgba(245, 200, 91, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+    .cal-slider-wrap {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-slider-wrap input[type="range"] { flex: 1; accent-color: var(--gold); }
     .modal-body {
-      padding: 16px 22px;
+      padding: 14px 22px 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+    }
+    .track-cols {
+      display: grid;
+      grid-template-columns: 32px minmax(180px, 1.25fr) minmax(130px, 0.9fr) 92px 92px auto;
+      gap: 9px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 0 12px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .track-row {
       display: grid;
-      grid-template-columns: 36px minmax(180px, 1.2fr) minmax(150px, 1fr) 86px auto;
-      gap: 10px;
+      grid-template-columns: 32px minmax(180px, 1.25fr) minmax(130px, 0.9fr) 92px 92px auto;
+      gap: 9px;
       align-items: center;
       background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 9px 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
-    @media (max-width: 780px) {
-      .track-row { grid-template-columns: 1fr; }
+    .track-row.active-cal {
+      border-color: rgba(245, 200, 91, 0.55);
+      background: rgba(245, 200, 91, 0.09);
+    }
+    @media (max-width: 860px) {
+      .track-cols { display: none; }
+      .track-row { grid-template-columns: 1fr 1fr; }
     }
     .track-row .idx { color: var(--muted); font-weight: 700; }
-    .track-row .ok-tag { color: var(--accent); font-size: 0.76rem; }
-    .track-row .err-tag { color: #ff9c9c; font-size: 0.76rem; }
-    .track-row input[type="number"] { width: 76px; }
+    .track-row .ok-tag { color: var(--emerald); font-size: 0.74rem; }
+    .track-row .err-tag { color: #ff9f9f; font-size: 0.74rem; }
+    .track-row input[type="text"] { width: 100%; padding: 6px 8px; font-size: 0.8rem; }
     .decade-sep {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       color: var(--gold);
-      margin-top: 8px;
-      letter-spacing: 0.04em;
+      margin-top: 10px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    canvas#confetti {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-    }
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
   </style>
 </head>
 <body>
@@ -577,7 +678,7 @@
   <div class="app">
     <header>
       <div class="brand">
-        <div class="brand-badge">🎵</div>
+        <div class="brand-badge">🥂</div>
         <div>
           <h1>Blind Test du Nouvel An</h1>
           <small>Années 80 à 2020 · 50 titres via Spotify</small>
@@ -594,10 +695,10 @@
     <!-- AUTH VIEW -->
     <section class="card auth-box" id="auth-view">
       <h2>Prêt pour le réveillon ?</h2>
-      <p>Connecte un compte <strong>Spotify Premium</strong> pour lancer les 50 morceaux (sans coupure de droits d'auteur) avec chrono mystère et écoute après révélation.</p>
+      <p>Connecte un compte <strong>Spotify Premium</strong> pour lancer les 50 morceaux (couplet, milieu ou refrain) avec chrono mystère, écoute bonus au refrain et score en direct.</p>
 
       <div class="uri-box">
-        <strong>Redirect URI détectée (à coller exactement dans Spotify Developer Dashboard) :</strong>
+        <strong>Redirect URI détectée (déjà configurée dans Spotify) :</strong>
         <div class="uri-row">
           <code id="detected-uri"></code>
           <button class="btn-ghost" id="btn-copy-uri">Copier</button>
@@ -609,19 +710,18 @@
       </button>
 
       <div class="alert info hidden" id="file-warning">
-        ⚠️ Cette page est ouverte en local (<code>file://</code>). Spotify refuse l'authentification depuis un fichier local : héberge-la sur <strong>GitHub Pages</strong> (<code>https://...</code>) ou ouvre-la via <code>http://127.0.0.1:3000</code>.
+        ⚠️ Page ouverte en local (<code>file://</code>). Ouvre-la via ton lien <strong>GitHub Pages</strong> (<code>https://...</code>).
       </div>
       <div class="alert err hidden" id="auth-error"></div>
 
       <p style="margin-top:20px;font-size:0.82rem;margin-bottom:0;">
-        Astuce : utilise un ordinateur (Chrome, Edge, Firefox ou Safari). Évite l'iPhone/iPad, où Spotify bloque souvent le lancement audio automatique.
+        Astuce : lance le blind test depuis un ordinateur (Chrome, Edge, Firefox ou Safari).
       </p>
     </section>
 
     <!-- GAME VIEW -->
     <section class="game-grid hidden" id="game-view">
-      <main class="card" id="main-card">
-        <!-- Active track screen -->
+      <main class="card">
         <div id="play-screen">
           <div class="round-meta">
             <span class="decade-badge" id="decade-badge">Manche 1 · Années 80</span>
@@ -630,14 +730,25 @@
           <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
           <div class="stage">
-            <div class="timer-wrap">
-              <svg class="timer-svg" viewBox="0 0 210 210">
-                <circle class="timer-bg" cx="105" cy="105" r="94" />
-                <circle class="timer-fg" id="timer-ring" cx="105" cy="105" r="94" stroke-dasharray="590.62" stroke-dashoffset="0" />
-              </svg>
-              <div class="timer-center">
-                <span class="timer-num" id="timer-num">15</span>
-                <span class="timer-label" id="timer-label">Mystère</span>
+            <div class="stage-visual">
+              <div class="vinyl-wrap">
+                <div class="vinyl-disc" id="vinyl">
+                  <div class="vinyl-center">
+                    <span id="vinyl-q">?</span>
+                    <img id="vinyl-art" src="" alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="timer-wrap">
+                <svg class="timer-svg" viewBox="0 0 186 186">
+                  <circle class="timer-bg" cx="93" cy="93" r="82" />
+                  <circle class="timer-fg" id="timer-ring" cx="93" cy="93" r="82" stroke-dasharray="515.22" stroke-dashoffset="0" />
+                </svg>
+                <div class="timer-center">
+                  <span class="timer-num" id="timer-num">15</span>
+                  <span class="timer-label" id="timer-label">Mystère</span>
+                </div>
               </div>
             </div>
 
@@ -655,12 +766,22 @@
               </div>
             </div>
 
-            <div class="status-line" id="status-line"></div>
+            <div class="status-row">
+              <div class="eq-bars" id="eq-bars"><span></span><span></span><span></span><span></span></div>
+              <div class="status-line" id="status-line"></div>
+            </div>
+
+            <div class="live-bar hidden" id="live-bar">
+              <span id="live-cur">0:00</span>
+              <input type="range" id="live-slider" min="0" max="210" value="0" title="Déplacer la lecture" />
+              <span id="live-dur">0:00</span>
+            </div>
 
             <div class="controls">
               <button class="btn-primary" id="btn-play">▶ Lancer l'extrait</button>
               <button class="btn-ghost" id="btn-pause">⏸ Pause</button>
               <button class="btn-ghost" id="btn-extra">+5 s</button>
+              <button class="btn-purple" id="btn-chorus">🎵 Refrain</button>
               <button class="btn-green" id="btn-reveal">👀 Révéler &amp; écouter</button>
             </div>
 
@@ -673,6 +794,23 @@
 
           <div class="settings-bar">
             <div class="field">
+              <label for="opt-startmode">Départ extrait mystère</label>
+              <select id="opt-startmode">
+                <option value="milieu" selected>Milieu du morceau (~40 %)</option>
+                <option value="couplet">Début des paroles / Couplet</option>
+                <option value="refrain">Refrain directement</option>
+                <option value="debut">Tout début (0:00)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-bonusmode">Écoute après révélation</label>
+              <select id="opt-bonusmode">
+                <option value="refrain" selected>Sauter au refrain</option>
+                <option value="suite">Continuer la suite</option>
+                <option value="milieu">Milieu (~45 %)</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="opt-mystery">Chrono mystère</label>
               <select id="opt-mystery">
                 <option value="10">10 secondes</option>
@@ -683,19 +821,26 @@
               </select>
             </div>
             <div class="field">
-              <label for="opt-endmode">À la fin du chrono</label>
+              <label for="opt-endmode">Fin du chrono</label>
               <select id="opt-endmode">
-                <option value="pause" selected>Mettre en pause (idéal famille)</option>
-                <option value="soft">Laisser tourner en fond</option>
+                <option value="pause" selected>Pause auto (famille)</option>
+                <option value="soft">Laisser en fond</option>
               </select>
             </div>
             <div class="field">
-              <label for="opt-after">Écoute après révélation</label>
+              <label for="opt-after">Durée écoute bonus</label>
               <select id="opt-after">
-                <option value="30" selected>30 s + fondu doux</option>
-                <option value="15">15 s + fondu doux</option>
-                <option value="45">45 s + fondu doux</option>
+                <option value="20">20 s + fondu</option>
+                <option value="30" selected>30 s + fondu</option>
+                <option value="45">45 s + fondu</option>
                 <option value="0">Libre (sans arrêt)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-sfx">Effets sonores</label>
+              <select id="opt-sfx">
+                <option value="1" selected>Activés (bips / chime)</option>
+                <option value="0">Coupés</option>
               </select>
             </div>
             <div class="field">
@@ -711,7 +856,7 @@
           <p id="ov-sub">Classement provisoire</p>
           <div class="rank-list" id="ov-ranks"></div>
           <div class="controls">
-            <button class="btn-primary" id="ov-action">Passer à la manche suivante →</button>
+            <button class="btn-primary" id="ov-action">Manche suivante →</button>
             <button class="btn-ghost" id="ov-replay">Revenir aux questions</button>
           </div>
         </div>
@@ -735,8 +880,9 @@
 
         <div class="shortcuts">
           <strong>Raccourcis clavier :</strong><br />
-          <kbd>Espace</kbd> Lire / Pause · <kbd>R</kbd> Révéler<br />
-          <kbd>→</kbd> Suivant · <kbd>←</kbd> Précédent · <kbd>+</kbd> +5 s
+          <kbd>Espace</kbd> Lire / Pause · <kbd>C</kbd> Refrain<br />
+          <kbd>R</kbd> Révéler &amp; écouter · <kbd>+</kbd> +5 s<br />
+          <kbd>→</kbd> Suivant · <kbd>←</kbd> Précédent
         </div>
       </aside>
     </section>
@@ -747,24 +893,48 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <h2 style="font-size:1.15rem;">Préparer &amp; vérifier les 50 titres</h2>
-          <small style="color:var(--muted);" id="preload-status">Clique sur « Précharger les 50 » pour vérifier que chaque titre est bien trouvé sur Spotify.</small>
+          <h2 style="font-size:1.15rem;">Préparer &amp; caler les 50 titres</h2>
+          <small style="color:var(--muted);" id="preload-status">Les temps pré-remplis (Début / Refrain) sont des estimations : clique sur ▶ pour caler précisément avec les boutons 📍.</small>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
           <button class="btn-primary" id="btn-preload">Précharger les 50</button>
-          <button class="btn-ghost" id="btn-export-cfg">Exporter réglages</button>
+          <button class="btn-ghost" id="btn-export-cfg">Exporter JSON</button>
           <button class="btn-ghost" id="btn-import-cfg">Importer</button>
           <input type="file" id="import-file" accept=".json" class="hidden" />
+          <button class="btn-danger" id="btn-reset-ts" title="Effacer les minutages personnalisés">Minutages par défaut</button>
           <button class="btn-ghost" id="btn-close-modal">Fermer</button>
         </div>
       </div>
-      <div class="modal-body" id="track-list-body"></div>
+
+      <div class="cal-bar" id="cal-bar">
+        <strong id="cal-label">Aucun morceau en test</strong>
+        <button class="btn-ghost" id="cal-toggle" style="padding:6px 10px;font-size:0.8rem;" disabled>⏸</button>
+        <div class="cal-slider-wrap">
+          <span id="cal-cur">0:00</span>
+          <input type="range" id="cal-slider" min="0" max="210" value="0" disabled />
+          <span id="cal-dur">0:00</span>
+        </div>
+        <button class="btn-primary" id="cal-save-start" style="padding:7px 11px;font-size:0.8rem;" disabled>📍 Poser Début</button>
+        <button class="btn-purple" id="cal-save-chorus" style="padding:7px 11px;font-size:0.8rem;" disabled>📍 Poser Refrain</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="track-cols">
+          <div>#</div>
+          <div>Morceau &amp; état Spotify</div>
+          <div>Lien Spotify (opt.)</div>
+          <div>Début paroles</div>
+          <div>Refrain</div>
+          <div>Tests / Aller</div>
+        </div>
+        <div id="track-list-body"></div>
+      </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // CONFIG & LISTE DES 50 TITRES (80s -> 2020s)
+    // CONFIG & 50 TITRES (temps couplet/refrain approximatifs, ajustables)
     // =========================================================================
     const CLIENT_ID = "e0c48039e6c048efb7b7ff32f650ab91";
     const REDIRECT_URI = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
@@ -775,68 +945,68 @@
       "user-modify-playback-state",
       "user-read-playback-state"
     ].join(" ");
-    const RING_CIRC = 2 * Math.PI * 94;
+    const RING_CIRC = 2 * Math.PI * 82;
 
     const TRACKS = [
       // Années 80
-      { dec: "Années 80", artist: "Michael Jackson", qArtist: "Michael Jackson", title: "Billie Jean", year: "1982/1983", genre: "Pop / Funk", note: "Intro de batterie culte." },
-      { dec: "Années 80", artist: "Indochine", qArtist: "Indochine", title: "L'Aventurier", year: "1982", genre: "New wave / Rock FR" },
-      { dec: "Années 80", artist: "Toto", qArtist: "Toto", title: "Africa", year: "1982", genre: "Soft rock" },
-      { dec: "Années 80", artist: "Jean-Jacques Goldman", qArtist: "Jean-Jacques Goldman", title: "Quand la musique est bonne", year: "1982", genre: "Variété / Rock FR" },
-      { dec: "Années 80", artist: "Eurythmics", qArtist: "Eurythmics", title: "Sweet Dreams (Are Made of This)", year: "1983", genre: "Synth-pop" },
-      { dec: "Années 80", artist: "a-ha", qArtist: "a-ha", title: "Take On Me", year: "1985", genre: "Synth-pop" },
-      { dec: "Années 80", artist: "Renaud", qArtist: "Renaud", title: "Mistral gagnant", year: "1985", genre: "Chanson française" },
-      { dec: "Années 80", artist: "Bon Jovi", qArtist: "Bon Jovi", title: "Livin' on a Prayer", year: "1986", genre: "Hard rock" },
-      { dec: "Années 80", artist: "Images", qArtist: "Images", title: "Les Démons de minuit", year: "1986", genre: "Variété / Pop 80s FR" },
-      { dec: "Années 80", artist: "Whitney Houston", qArtist: "Whitney Houston", title: "I Wanna Dance with Somebody", year: "1987", genre: "Pop / Dance" },
+      { dec: "Années 80", artist: "Michael Jackson", qArtist: "Michael Jackson", title: "Billie Jean", year: "1982/1983", genre: "Pop / Funk", startSec: 29, chorusSec: 94 },
+      { dec: "Années 80", artist: "Indochine", qArtist: "Indochine", title: "L'Aventurier", year: "1982", genre: "New wave / Rock FR", startSec: 32, chorusSec: 70 },
+      { dec: "Années 80", artist: "Toto", qArtist: "Toto", title: "Africa", year: "1982", genre: "Soft rock", startSec: 22, chorusSec: 79 },
+      { dec: "Années 80", artist: "Jean-Jacques Goldman", qArtist: "Jean-Jacques Goldman", title: "Quand la musique est bonne", year: "1982", genre: "Variété / Rock FR", startSec: 18, chorusSec: 50 },
+      { dec: "Années 80", artist: "Eurythmics", qArtist: "Eurythmics", title: "Sweet Dreams (Are Made of This)", year: "1983", genre: "Synth-pop", startSec: 18, chorusSec: 55 },
+      { dec: "Années 80", artist: "a-ha", qArtist: "a-ha", title: "Take On Me", year: "1985", genre: "Synth-pop", startSec: 53, chorusSec: 78 },
+      { dec: "Années 80", artist: "Renaud", qArtist: "Renaud", title: "Mistral gagnant", year: "1985", genre: "Chanson française", startSec: 17, chorusSec: 47 },
+      { dec: "Années 80", artist: "Bon Jovi", qArtist: "Bon Jovi", title: "Livin' on a Prayer", year: "1986", genre: "Hard rock", startSec: 44, chorusSec: 92 },
+      { dec: "Années 80", artist: "Images", qArtist: "Images", title: "Les Démons de minuit", year: "1986", genre: "Variété / Pop 80s FR", startSec: 24, chorusSec: 65 },
+      { dec: "Années 80", artist: "Whitney Houston", qArtist: "Whitney Houston", title: "I Wanna Dance with Somebody", year: "1987", genre: "Pop / Dance", startSec: 36, chorusSec: 78 },
       // Années 90
-      { dec: "Années 90", artist: "Nirvana", qArtist: "Nirvana", title: "Smells Like Teen Spirit", year: "1991", genre: "Grunge / Rock" },
-      { dec: "Années 90", artist: "Mylène Farmer", qArtist: "Mylène Farmer", title: "Désenchantée", year: "1991", genre: "Pop / Variété FR" },
-      { dec: "Années 90", artist: "IAM", qArtist: "IAM", title: "Je danse le Mia", year: "1993/1994", genre: "Rap FR" },
-      { dec: "Années 90", artist: "Céline Dion", qArtist: "Céline Dion", title: "Pour que tu m'aimes encore", year: "1995", genre: "Variété FR" },
-      { dec: "Années 90", artist: "Coolio feat. L.V.", qArtist: "Coolio", title: "Gangsta's Paradise", year: "1995", genre: "Rap US" },
-      { dec: "Années 90", artist: "Oasis", qArtist: "Oasis", title: "Wonderwall", year: "1995", genre: "Britpop / Rock" },
-      { dec: "Années 90", artist: "Gala", qArtist: "Gala", title: "Freed from Desire", year: "1996", genre: "Eurodance" },
-      { dec: "Années 90", artist: "Spice Girls", qArtist: "Spice Girls", title: "Wannabe", year: "1996", genre: "Pop" },
-      { dec: "Années 90", artist: "Louise Attaque", qArtist: "Louise Attaque", title: "J't'emmène au vent", year: "1997", genre: "Folk-rock FR" },
-      { dec: "Années 90", artist: "Zebda", qArtist: "Zebda", title: "Tomber la chemise", year: "1998/1999", genre: "Rock / Ragga festif FR" },
+      { dec: "Années 90", artist: "Nirvana", qArtist: "Nirvana", title: "Smells Like Teen Spirit", year: "1991", genre: "Grunge / Rock", startSec: 25, chorusSec: 62 },
+      { dec: "Années 90", artist: "Mylène Farmer", qArtist: "Mylène Farmer", title: "Désenchantée", year: "1991", genre: "Pop / Variété FR", startSec: 34, chorusSec: 86 },
+      { dec: "Années 90", artist: "IAM", qArtist: "IAM", title: "Je danse le Mia", year: "1993/1994", genre: "Rap FR", startSec: 20, chorusSec: 60 },
+      { dec: "Années 90", artist: "Céline Dion", qArtist: "Céline Dion", title: "Pour que tu m'aimes encore", year: "1995", genre: "Variété FR", startSec: 16, chorusSec: 58 },
+      { dec: "Années 90", artist: "Coolio feat. L.V.", qArtist: "Coolio", title: "Gangsta's Paradise", year: "1995", genre: "Rap US", startSec: 21, chorusSec: 65 },
+      { dec: "Années 90", artist: "Oasis", qArtist: "Oasis", title: "Wonderwall", year: "1995", genre: "Britpop / Rock", startSec: 22, chorusSec: 66 },
+      { dec: "Années 90", artist: "Gala", qArtist: "Gala", title: "Freed from Desire", year: "1996", genre: "Eurodance", startSec: 20, chorusSec: 56 },
+      { dec: "Années 90", artist: "Spice Girls", qArtist: "Spice Girls", title: "Wannabe", year: "1996", genre: "Pop", startSec: 16, chorusSec: 40 },
+      { dec: "Années 90", artist: "Louise Attaque", qArtist: "Louise Attaque", title: "J't'emmène au vent", year: "1997", genre: "Folk-rock FR", startSec: 15, chorusSec: 40 },
+      { dec: "Années 90", artist: "Zebda", qArtist: "Zebda", title: "Tomber la chemise", year: "1998/1999", genre: "Rock / Ragga festif FR", startSec: 18, chorusSec: 55 },
       // Années 2000
-      { dec: "Années 2000", artist: "Daft Punk", qArtist: "Daft Punk", title: "One More Time", year: "2000", genre: "House / French Touch" },
-      { dec: "Années 2000", artist: "Eminem", qArtist: "Eminem", title: "Lose Yourself", year: "2002", genre: "Rap US" },
-      { dec: "Années 2000", artist: "Calogero", qArtist: "Calogero", title: "En apesanteur", year: "2002", genre: "Variété / Pop FR" },
-      { dec: "Années 2000", artist: "Kyo", qArtist: "Kyo", title: "Dernière danse", year: "2002/2003", genre: "Pop-rock FR" },
-      { dec: "Années 2000", artist: "Beyoncé feat. Jay-Z", qArtist: "Beyoncé", title: "Crazy in Love", year: "2003", genre: "R&B / Pop" },
-      { dec: "Années 2000", artist: "Daddy Yankee", qArtist: "Daddy Yankee", title: "Gasolina", year: "2004", genre: "Reggaeton" },
-      { dec: "Années 2000", artist: "Diam's", qArtist: "Diam's", title: "La Boulette", year: "2006", genre: "Rap FR" },
-      { dec: "Années 2000", artist: "Amy Winehouse", qArtist: "Amy Winehouse", title: "Rehab", year: "2006", genre: "Soul / R&B" },
-      { dec: "Années 2000", artist: "Christophe Maé", qArtist: "Christophe Maé", title: "On s'attache", year: "2007", genre: "Pop / Chanson FR" },
-      { dec: "Années 2000", artist: "Black Eyed Peas", qArtist: "Black Eyed Peas", title: "I Gotta Feeling", year: "2009", genre: "Électro-pop" },
+      { dec: "Années 2000", artist: "Daft Punk", qArtist: "Daft Punk", title: "One More Time", year: "2000", genre: "House / French Touch", startSec: 42, chorusSec: 65 },
+      { dec: "Années 2000", artist: "Eminem", qArtist: "Eminem", title: "Lose Yourself", year: "2002", genre: "Rap US", startSec: 52, chorusSec: 105 },
+      { dec: "Années 2000", artist: "Calogero", qArtist: "Calogero", title: "En apesanteur", year: "2002", genre: "Variété / Pop FR", startSec: 16, chorusSec: 48 },
+      { dec: "Années 2000", artist: "Kyo", qArtist: "Kyo", title: "Dernière danse", year: "2002/2003", genre: "Pop-rock FR", startSec: 22, chorusSec: 58 },
+      { dec: "Années 2000", artist: "Beyoncé feat. Jay-Z", qArtist: "Beyoncé", title: "Crazy in Love", year: "2003", genre: "R&B / Pop", startSec: 35, chorusSec: 56 },
+      { dec: "Années 2000", artist: "Daddy Yankee", qArtist: "Daddy Yankee", title: "Gasolina", year: "2004", genre: "Reggaeton", startSec: 16, chorusSec: 40 },
+      { dec: "Années 2000", artist: "Diam's", qArtist: "Diam's", title: "La Boulette", year: "2006", genre: "Rap FR", startSec: 15, chorusSec: 48 },
+      { dec: "Années 2000", artist: "Amy Winehouse", qArtist: "Amy Winehouse", title: "Rehab", year: "2006", genre: "Soul / R&B", startSec: 10, chorusSec: 36 },
+      { dec: "Années 2000", artist: "Christophe Maé", qArtist: "Christophe Maé", title: "On s'attache", year: "2007", genre: "Pop / Chanson FR", startSec: 18, chorusSec: 52 },
+      { dec: "Années 2000", artist: "Black Eyed Peas", qArtist: "Black Eyed Peas", title: "I Gotta Feeling", year: "2009", genre: "Électro-pop", startSec: 28, chorusSec: 60 },
       // Années 2010
-      { dec: "Années 2010", artist: "Adele", qArtist: "Adele", title: "Rolling in the Deep", year: "2010", genre: "Soul / Pop" },
-      { dec: "Années 2010", artist: "Gotye feat. Kimbra", qArtist: "Gotye", title: "Somebody That I Used to Know", year: "2011", genre: "Indie pop" },
-      { dec: "Années 2010", artist: "Stromae", qArtist: "Stromae", title: "Papaoutai", year: "2013", genre: "Électro-pop FR" },
-      { dec: "Années 2010", artist: "Avicii", qArtist: "Avicii", title: "Wake Me Up", year: "2013", genre: "Électro / Folk-EDM" },
-      { dec: "Années 2010", artist: "Gims", qArtist: "Gims", title: "Bella", year: "2013", genre: "Pop urbaine / Latin pop FR", altQuery: "Bella Maître Gims" },
-      { dec: "Années 2010", artist: "Kendji Girac", qArtist: "Kendji Girac", title: "Color Gitano", year: "2014", genre: "Pop gipsy FR" },
-      { dec: "Années 2010", artist: "Mark Ronson feat. Bruno Mars", qArtist: "Mark Ronson", title: "Uptown Funk", year: "2014", genre: "Funk / Pop" },
-      { dec: "Années 2010", artist: "Orelsan", qArtist: "Orelsan", title: "Basique", year: "2017", genre: "Rap FR" },
-      { dec: "Années 2010", artist: "Imagine Dragons", qArtist: "Imagine Dragons", title: "Believer", year: "2017", genre: "Pop-rock" },
-      { dec: "Années 2010", artist: "Clara Luciani", qArtist: "Clara Luciani", title: "La Grenade", year: "2018", genre: "Pop-rock FR" },
+      { dec: "Années 2010", artist: "Adele", qArtist: "Adele", title: "Rolling in the Deep", year: "2010", genre: "Soul / Pop", startSec: 12, chorusSec: 60 },
+      { dec: "Années 2010", artist: "Gotye feat. Kimbra", qArtist: "Gotye", title: "Somebody That I Used to Know", year: "2011", genre: "Indie pop", startSec: 19, chorusSec: 94 },
+      { dec: "Années 2010", artist: "Stromae", qArtist: "Stromae", title: "Papaoutai", year: "2013", genre: "Électro-pop FR", startSec: 20, chorusSec: 52 },
+      { dec: "Années 2010", artist: "Avicii", qArtist: "Avicii", title: "Wake Me Up", year: "2013", genre: "Électro / Folk-EDM", startSec: 16, chorusSec: 48 },
+      { dec: "Années 2010", artist: "Gims", qArtist: "Gims", title: "Bella", year: "2013", genre: "Pop urbaine / Latin pop FR", altQuery: "Bella Maître Gims", startSec: 18, chorusSec: 55 },
+      { dec: "Années 2010", artist: "Kendji Girac", qArtist: "Kendji Girac", title: "Color Gitano", year: "2014", genre: "Pop gipsy FR", startSec: 15, chorusSec: 46 },
+      { dec: "Années 2010", artist: "Mark Ronson feat. Bruno Mars", qArtist: "Mark Ronson", title: "Uptown Funk", year: "2014", genre: "Funk / Pop", startSec: 17, chorusSec: 62 },
+      { dec: "Années 2010", artist: "Orelsan", qArtist: "Orelsan", title: "Basique", year: "2017", genre: "Rap FR", startSec: 14, chorusSec: 45 },
+      { dec: "Années 2010", artist: "Imagine Dragons", qArtist: "Imagine Dragons", title: "Believer", year: "2017", genre: "Pop-rock", startSec: 15, chorusSec: 46 },
+      { dec: "Années 2010", artist: "Clara Luciani", qArtist: "Clara Luciani", title: "La Grenade", year: "2018", genre: "Pop-rock FR", startSec: 18, chorusSec: 50 },
       // Années 2020
-      { dec: "Années 2020", artist: "The Weeknd", qArtist: "The Weeknd", title: "Save Your Tears", year: "2020", genre: "Synth-pop" },
-      { dec: "Années 2020", artist: "Grand Corps Malade & Camille Lellouche", qArtist: "Grand Corps Malade", title: "Mais je t'aime", year: "2020", genre: "Slam / Chanson FR" },
-      { dec: "Années 2020", artist: "13 Organisé", qArtist: "13 Organisé", title: "Bande organisée", year: "2020", genre: "Rap FR", altQuery: "Bande organisée Jul SCH", note: "Couplets parfois crus : tu peux régler le départ (en secondes) sur le refrain dans « Préparer les 50 titres »." },
-      { dec: "Années 2020", artist: "Kungs", qArtist: "Kungs", title: "Never Going Home", year: "2021", genre: "Électro / House FR" },
-      { dec: "Années 2020", artist: "Harry Styles", qArtist: "Harry Styles", title: "As It Was", year: "2022", genre: "Pop" },
-      { dec: "Années 2020", artist: "Miley Cyrus", qArtist: "Miley Cyrus", title: "Flowers", year: "2023", genre: "Pop / Disco-pop" },
-      { dec: "Années 2020", artist: "Zaho de Sagazan", qArtist: "Zaho de Sagazan", title: "La Symphonie des éclairs", year: "2023", genre: "Chanson / Électro FR" },
-      { dec: "Années 2020", artist: "Pierre Garnier", qArtist: "Pierre Garnier", title: "Ceux qu'on était", year: "2024", genre: "Pop / Variété FR" },
-      { dec: "Années 2020", artist: "Benson Boone", qArtist: "Benson Boone", title: "Beautiful Things", year: "2024", genre: "Pop-rock" },
-      { dec: "Années 2020", artist: "Bad Bunny", qArtist: "Bad Bunny", title: "DtMF", year: "2025", genre: "Musique latine / Reggaeton", note: "Plus difficile pour les plus âgés, idéal pour départager." }
+      { dec: "Années 2020", artist: "The Weeknd", qArtist: "The Weeknd", title: "Save Your Tears", year: "2020", genre: "Synth-pop", startSec: 14, chorusSec: 48 },
+      { dec: "Années 2020", artist: "Grand Corps Malade & Camille Lellouche", qArtist: "Grand Corps Malade", title: "Mais je t'aime", year: "2020", genre: "Slam / Chanson FR", startSec: 16, chorusSec: 56 },
+      { dec: "Années 2020", artist: "13 Organisé", qArtist: "13 Organisé", title: "Bande organisée", year: "2020", genre: "Rap FR", altQuery: "Bande organisée Jul SCH", startSec: 55, chorusSec: 55, note: "Vérifie le minutage du refrain avec 📍 pour éviter les couplets un peu crus." },
+      { dec: "Années 2020", artist: "Kungs", qArtist: "Kungs", title: "Never Going Home", year: "2021", genre: "Électro / House FR", startSec: 16, chorusSec: 46 },
+      { dec: "Années 2020", artist: "Harry Styles", qArtist: "Harry Styles", title: "As It Was", year: "2022", genre: "Pop", startSec: 15, chorusSec: 45 },
+      { dec: "Années 2020", artist: "Miley Cyrus", qArtist: "Miley Cyrus", title: "Flowers", year: "2023", genre: "Pop / Disco-pop", startSec: 12, chorusSec: 40 },
+      { dec: "Années 2020", artist: "Zaho de Sagazan", qArtist: "Zaho de Sagazan", title: "La Symphonie des éclairs", year: "2023", genre: "Chanson / Électro FR", startSec: 18, chorusSec: 60 },
+      { dec: "Années 2020", artist: "Pierre Garnier", qArtist: "Pierre Garnier", title: "Ceux qu'on était", year: "2024", genre: "Pop / Variété FR", startSec: 14, chorusSec: 46 },
+      { dec: "Années 2020", artist: "Benson Boone", qArtist: "Benson Boone", title: "Beautiful Things", year: "2024", genre: "Pop-rock", startSec: 16, chorusSec: 58 },
+      { dec: "Années 2020", artist: "Bad Bunny", qArtist: "Bad Bunny", title: "DtMF", year: "2025", genre: "Musique latine / Reggaeton", startSec: 20, chorusSec: 58, note: "Plus difficile pour les plus âgés, parfait pour départager." }
     ];
 
     // =========================================================================
-    // STATE
+    // STATE (garde la compatibilité avec le localStorage déjà connecté)
     // =========================================================================
     const LS = {
       token: "bt2026_access_token",
@@ -849,49 +1019,60 @@
       game: "bt2026_game_state"
     };
 
-    let player = null;
-    let deviceId = null;
-    let sdkLoading = false;
-    let audioCtx = null;
-
-    let trackCache = loadJSON(LS.cache, {});
-    let overrides = loadJSON(LS.overrides, {}); // { [idx]: { uri?, startSec? } }
-    let game = loadJSON(LS.game, {
+    const DEFAULT_GAME = {
       index: 0,
       teams: [
         { name: "Équipe 1", score: 0 },
         { name: "Équipe 2", score: 0 }
       ],
       discreet: true,
+      startMode: "milieu",   // milieu | couplet | refrain | debut
+      bonusMode: "refrain",  // refrain | suite | milieu
       mysterySec: 15,
       endMode: "pause",
       afterSec: 30,
+      sfx: true,
       volume: 80
-    });
+    };
+
+    let player = null;
+    let deviceId = null;
+    let sdkLoading = false;
+    let audioCtx = null;
+
+    let trackCache = loadJSON(LS.cache, {});
+    let overrides = loadJSON(LS.overrides, {}); // { [idx]: { uri?, startSec?, chorusSec? } }
+    let game = { ...DEFAULT_GAME, ...loadJSON(LS.game, {}) };
+    if (!Array.isArray(game.teams) || !game.teams.length) game.teams = DEFAULT_GAME.teams;
 
     let revealed = false;
-    let phase = "idle"; // idle | mystery | extra | paused_end | reveal | soft_wait
+    let phase = "idle"; // idle | mystery | extra | chorus | paused_end | reveal | soft_wait
     let mysteryStarted = false;
+    let isPlaying = false;
     let activeTimer = null;
     let fadeInterval = null;
+    let statePoller = null;
     let countdownEnd = 0;
     let currentTrackMeta = null;
     let confettiAnim = null;
+    let playGen = 0;
+
+    // Live playback / calibration tracking
+    let livePosMs = 0;
+    let liveDurMs = 210000;
+    let isSeekingLive = false;
+    let isSeekingCal = false;
+    let calibratingIdx = null;
 
     // =========================================================================
     // UTILS
     // =========================================================================
     function $(id) { return document.getElementById(id); }
-
     function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch { return fallback; }
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch { return fallback; }
     }
-    function saveJSON(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
+    function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -904,6 +1085,22 @@
     }
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function parseTimeInput(raw) {
+      const s = String(raw ?? "").trim();
+      if (!s) return null;
+      if (/^\d+:\d{1,2}$/.test(s)) {
+        const [m, sec] = s.split(":").map(Number);
+        return Math.max(0, m * 60 + sec);
+      }
+      const n = Number(s.replace(",", "."));
+      return Number.isFinite(n) ? Math.max(0, Math.round(n)) : null;
+    }
+
     function setStatus(msg, type = "") {
       const el = $("status-line");
       el.textContent = msg;
@@ -912,6 +1109,12 @@
     function setPill(text, state) {
       $("sdk-text").textContent = text;
       $("sdk-dot").className = "dot" + (state ? " " + state : "");
+    }
+    function setVisualPlaying(playing) {
+      isPlaying = playing;
+      $("vinyl").classList.toggle("spinning", playing);
+      $("eq-bars").classList.toggle("active", playing);
+      $("cal-toggle").textContent = playing ? "⏸" : "▶";
     }
 
     function parseSpotifyUri(input) {
@@ -923,21 +1126,77 @@
       return null;
     }
 
-    function beep(freq = 660, dur = 0.12, vol = 0.08) {
+    // Web Audio SFX
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function tone(freq, dur, vol = 0.06, delay = 0, type = "sine") {
+      if (!game.sfx) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+        ensureAudioCtx();
+        const t0 = audioCtx.currentTime + delay;
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
+        const g = audioCtx.createGain();
+        osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
       } catch {}
+    }
+    function playRevealChime() {
+      tone(523.25, 0.22, 0.06, 0, "triangle");
+      tone(659.25, 0.26, 0.06, 0.08, "triangle");
+      tone(783.99, 0.36, 0.07, 0.16, "triangle");
+    }
+    function playFanfare() {
+      tone(523.25, 0.25, 0.06, 0, "triangle");
+      tone(659.25, 0.25, 0.06, 0.12, "triangle");
+      tone(783.99, 0.28, 0.06, 0.24, "triangle");
+      tone(1046.5, 0.55, 0.08, 0.36, "triangle");
+    }
+
+    // Timestamp calculation helpers
+    function getStartSecValue(idx) {
+      return overrides[idx]?.startSec !== undefined ? Number(overrides[idx].startSec) : (TRACKS[idx].startSec || 0);
+    }
+    function getChorusSecValue(idx) {
+      return overrides[idx]?.chorusSec !== undefined ? Number(overrides[idx].chorusSec) : (TRACKS[idx].chorusSec || 0);
+    }
+    function clampToDuration(sec, durMs) {
+      const durSec = Math.floor((durMs || 210000) / 1000);
+      if (durSec <= 18) return 0;
+      return Math.max(0, Math.min(sec, durSec - 15));
+    }
+    function getMysteryStartSec(idx, meta) {
+      const durMs = meta?.durationMs || 210000;
+      const durSec = durMs / 1000;
+      if (game.startMode === "debut") return 0;
+      if (game.startMode === "couplet") return clampToDuration(getStartSecValue(idx), durMs);
+      if (game.startMode === "refrain") {
+        const c = getChorusSecValue(idx);
+        return clampToDuration(c > 0 ? c : Math.round(durSec * 0.40), durMs);
+      }
+      // "milieu" (défaut)
+      return clampToDuration(Math.round(durSec * 0.40), durMs);
+    }
+    function getBonusStartSec(idx, meta) {
+      const durMs = meta?.durationMs || 210000;
+      const durSec = durMs / 1000;
+      if (game.bonusMode === "milieu") return clampToDuration(Math.round(durSec * 0.45), durMs);
+      const c = getChorusSecValue(idx);
+      return clampToDuration(c > 0 ? c : Math.round(durSec * 0.40), durMs);
+    }
+    function startModeLabel() {
+      if (game.startMode === "milieu") return "Milieu (~40 %)";
+      if (game.startMode === "couplet") return `Début paroles (${fmtTime(getStartSecValue(game.index))})`;
+      if (game.startMode === "refrain") return `Refrain (${fmtTime(getChorusSecValue(game.index))})`;
+      return "Début (0:00)";
     }
 
     // =========================================================================
@@ -949,22 +1208,18 @@
       crypto.getRandomValues(arr);
       return Array.from(arr, x => chars[x % chars.length]).join("");
     }
-
     async function sha256(plain) {
-      const data = new TextEncoder().encode(plain);
-      return crypto.subtle.digest("SHA-256", data);
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(plain));
     }
-
     function base64url(buffer) {
       const bytes = new Uint8Array(buffer);
       let str = "";
       bytes.forEach(b => str += String.fromCharCode(b));
       return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
-
     async function startLogin() {
       if (!window.crypto || !window.crypto.subtle) {
-        showAuthError("Web Crypto indisponible : ouvre cette page en HTTPS (GitHub Pages) ou sur http://127.0.0.1.");
+        showAuthError("Web Crypto indisponible : ouvre cette page en HTTPS (GitHub Pages).");
         return;
       }
       const verifier = randomString(64);
@@ -984,12 +1239,11 @@
       });
       window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
     }
-
     async function exchangeCode(code, state) {
       const expected = localStorage.getItem(LS.oauthState);
       const verifier = localStorage.getItem(LS.verifier);
       if (!verifier || (expected && state !== expected)) {
-        throw new Error("Vérification de session OAuth invalide. Réessaie de te connecter.");
+        throw new Error("Vérification de session OAuth invalide. Réessaie.");
       }
       const res = await fetch("https://accounts.spotify.com/api/token", {
         method: "POST",
@@ -1008,59 +1262,38 @@
       localStorage.removeItem(LS.verifier);
       localStorage.removeItem(LS.oauthState);
     }
-
     function storeTokens(data) {
       localStorage.setItem(LS.token, data.access_token);
       if (data.refresh_token) localStorage.setItem(LS.refresh, data.refresh_token);
-      const expiresAt = Date.now() + (Number(data.expires_in || 3600) - 60) * 1000;
-      localStorage.setItem(LS.expires, String(expiresAt));
+      localStorage.setItem(LS.expires, String(Date.now() + (Number(data.expires_in || 3600) - 60) * 1000));
     }
-
     async function ensureValidToken() {
       const tok = localStorage.getItem(LS.token);
       const exp = Number(localStorage.getItem(LS.expires) || 0);
       if (tok && Date.now() < exp) return tok;
-
       const rt = localStorage.getItem(LS.refresh);
       if (!rt) return null;
-
       try {
         const res = await fetch("https://accounts.spotify.com/api/token", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            client_id: CLIENT_ID,
-            grant_type: "refresh_token",
-            refresh_token: rt
-          })
+          body: new URLSearchParams({ client_id: CLIENT_ID, grant_type: "refresh_token", refresh_token: rt })
         });
         const data = await res.json();
         if (!res.ok) return null;
         storeTokens(data);
         return data.access_token;
-      } catch {
-        return null;
-      }
+      } catch { return null; }
     }
-
     function logout() {
       clearAllTimers();
+      if (statePoller) { clearInterval(statePoller); statePoller = null; }
       if (player) { try { player.disconnect(); } catch {} player = null; }
       deviceId = null;
-      localStorage.removeItem(LS.token);
-      localStorage.removeItem(LS.refresh);
-      localStorage.removeItem(LS.expires);
-      localStorage.removeItem(LS.verifier);
-      localStorage.removeItem(LS.oauthState);
+      [LS.token, LS.refresh, LS.expires, LS.verifier, LS.oauthState].forEach(k => localStorage.removeItem(k));
       showAuthView();
     }
-
-    function showAuthError(msg) {
-      const el = $("auth-error");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
-
+    function showAuthError(msg) { $("auth-error").textContent = msg; $("auth-error").classList.remove("hidden"); }
     function showAuthView() {
       $("auth-view").classList.remove("hidden");
       $("game-view").classList.add("hidden");
@@ -1069,7 +1302,6 @@
       $("btn-logout").classList.add("hidden");
       setPill("Non connecté", "");
     }
-
     function showGameView() {
       $("auth-view").classList.add("hidden");
       $("game-view").classList.remove("hidden");
@@ -1090,10 +1322,7 @@
       if (!token) throw new Error("Session Spotify expirée. Reconnecte-toi.");
       const res = await fetch(url, {
         ...opts,
-        headers: {
-          Authorization: "Bearer " + token,
-          ...(opts.headers || {})
-        }
+        headers: { Authorization: "Bearer " + token, ...(opts.headers || {}) }
       });
       if (res.status === 401 && retry) {
         localStorage.setItem(LS.expires, "0");
@@ -1101,8 +1330,7 @@
         if (fresh) return apiFetch(url, opts, false);
       }
       if (res.status === 429 && retry) {
-        const wait = Number(res.headers.get("Retry-After") || 2) * 1000;
-        await sleep(Math.min(wait, 5000));
+        await sleep(Math.min(Number(res.headers.get("Retry-After") || 2) * 1000, 5000));
         return apiFetch(url, opts, false);
       }
       return res;
@@ -1114,13 +1342,10 @@
       const nameN = norm(item.name);
       const artistsN = (item.artists || []).map(a => norm(a.name));
       let score = 0;
-
       if (nameN === tNorm) score += 50;
       else if (nameN.includes(tNorm) || tNorm.includes(nameN.split(" ")[0])) score += 20;
-
       if (artistsN.some(a => a === aNorm)) score += 50;
       else if (artistsN.some(a => a.includes(aNorm) || aNorm.includes(a))) score += 25;
-
       const badWords = ["karaoke", "tribute", "cover", "live", "instrumental", "acoustic", "acoustique", "sped up", "slowed", "remix", "piano version", "lullaby"];
       for (const w of badWords) {
         if (nameN.includes(w) && !tNorm.includes(w)) score -= 35;
@@ -1129,61 +1354,66 @@
       return score;
     }
 
-    async function resolveTrack(idx, forceSearch = false) {
-      const ov = overrides[idx] || {};
-      if (ov.uri && !forceSearch) {
-        if (trackCache[idx]?.uri === ov.uri) return trackCache[idx];
-        const id = ov.uri.split(":").pop();
-        const res = await apiFetch(`https://api.spotify.com/v1/tracks/${encodeURIComponent(id)}`);
-        if (res.ok) {
-          const item = await res.json();
-          const meta = packTrack(item);
-          trackCache[idx] = meta;
-          saveJSON(LS.cache, trackCache);
-          return meta;
-        }
-        return { uri: ov.uri, name: TRACKS[idx].title, artist: TRACKS[idx].artist, cover: "" };
-      }
-
-      if (!forceSearch && trackCache[idx]?.uri) return trackCache[idx];
-
-      const t = TRACKS[idx];
-      const queries = [
-        `${t.title.replace(/[()]/g, " ")} ${t.qArtist}`,
-        t.altQuery || `${t.title} ${t.artist.split(/feat\.|&/i)[0].trim()}`
-      ];
-
-      let best = null;
-      let bestScore = -999;
-
-      for (const q of queries) {
-        const res = await apiFetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=5`);
-        if (!res.ok) continue;
-        const data = await res.json();
-        const items = data?.tracks?.items || [];
-        for (const item of items) {
-          const sc = scoreCandidate(item, t);
-          if (sc > bestScore) { bestScore = sc; best = item; }
-        }
-        if (bestScore >= 70) break;
-      }
-
-      if (!best) return null;
-      const meta = packTrack(best);
-      trackCache[idx] = meta;
-      saveJSON(LS.cache, trackCache);
-      return meta;
-    }
-
     function packTrack(item) {
       return {
         uri: item.uri,
         name: item.name,
         artist: (item.artists || []).map(a => a.name).join(", "),
         album: item.album?.name || "",
-        releaseDate: item.album?.release_date || "",
+        durationMs: item.duration_ms || 0,
         cover: item.album?.images?.[1]?.url || item.album?.images?.[0]?.url || ""
       };
+    }
+
+    async function resolveTrack(idx, forceSearch = false) {
+      const ov = overrides[idx] || {};
+      if (ov.uri && !forceSearch) {
+        if (trackCache[idx]?.uri === ov.uri && trackCache[idx]?.durationMs) return trackCache[idx];
+        const id = ov.uri.split(":").pop();
+        const res = await apiFetch(`https://api.spotify.com/v1/tracks/${encodeURIComponent(id)}`);
+        if (res.ok) {
+          const meta = packTrack(await res.json());
+          trackCache[idx] = meta;
+          saveJSON(LS.cache, trackCache);
+          return meta;
+        }
+        return { uri: ov.uri, name: TRACKS[idx].title, artist: TRACKS[idx].artist, cover: "", durationMs: 0 };
+      }
+
+      if (!forceSearch && trackCache[idx]?.uri) {
+        // Complete durationMs if cached by older version
+        if (!trackCache[idx].durationMs) {
+          const id = trackCache[idx].uri.split(":").pop();
+          const res = await apiFetch(`https://api.spotify.com/v1/tracks/${encodeURIComponent(id)}`).catch(() => null);
+          if (res && res.ok) {
+            trackCache[idx] = packTrack(await res.json());
+            saveJSON(LS.cache, trackCache);
+          }
+        }
+        return trackCache[idx];
+      }
+
+      const t = TRACKS[idx];
+      const queries = [
+        `${t.title.replace(/[()]/g, " ")} ${t.qArtist}`,
+        t.altQuery || `${t.title} ${t.artist.split(/feat\.|&/i)[0].trim()}`
+      ];
+      let best = null, bestScore = -999;
+      for (const q of queries) {
+        const res = await apiFetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=5`);
+        if (!res.ok) continue;
+        const items = (await res.json())?.tracks?.items || [];
+        for (const item of items) {
+          const sc = scoreCandidate(item, t);
+          if (sc > bestScore) { bestScore = sc; best = item; }
+        }
+        if (bestScore >= 70) break;
+      }
+      if (!best) return null;
+      const meta = packTrack(best);
+      trackCache[idx] = meta;
+      saveJSON(LS.cache, trackCache);
+      return meta;
     }
 
     // =========================================================================
@@ -1197,55 +1427,50 @@
         if (player) return;
         player = new Spotify.Player({
           name: "Blind Test du Nouvel An",
-          getOAuthToken: async cb => {
-            const t = await ensureValidToken();
-            if (t) cb(t);
-          },
+          getOAuthToken: async cb => { const t = await ensureValidToken(); if (t) cb(t); },
           volume: game.volume / 100
         });
 
         player.addListener("ready", ({ device_id }) => {
           deviceId = device_id;
           setPill("Spotify prêt", "ok");
-          setStatus("Lecteur connecté. Tu peux lancer l'extrait !", "ok");
+          setStatus("Lecteur connecté. Prêt à lancer !", "ok");
           apiFetch("https://api.spotify.com/v1/me/player", {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ device_ids: [device_id], play: false })
           }).catch(() => {});
+          startStatePoller();
         });
 
-        player.addListener("not_ready", () => {
-          deviceId = null;
-          setPill("Lecteur hors ligne", "warn");
+        player.addListener("player_state_changed", state => {
+          if (!state) return;
+          setVisualPlaying(!state.paused);
+          livePosMs = state.position || 0;
+          liveDurMs = state.duration || liveDurMs;
+          updateProgressBars();
         });
 
+        player.addListener("not_ready", () => { deviceId = null; setPill("Lecteur hors ligne", "warn"); });
         player.addListener("account_error", ({ message }) => {
           setPill("Compte non Premium", "err");
-          setStatus("Compte Spotify Premium requis pour lire la musique dans le navigateur (" + message + ").", "err");
+          setStatus("Compte Spotify Premium requis (" + message + ").", "err");
         });
-
         player.addListener("authentication_error", ({ message }) => {
           setPill("Erreur auth", "err");
-          setStatus("Erreur d'authentification Spotify : " + message + ". Clique sur Déconnexion puis reconnecte-toi.", "err");
+          setStatus("Erreur d'authentification : " + message, "err");
         });
-
         player.addListener("initialization_error", ({ message }) => {
           setPill("Erreur lecteur", "err");
-          setStatus("Impossible d'initialiser le lecteur : " + message + ". Essaie Chrome ou Edge sur ordinateur.", "err");
+          setStatus("Erreur initialisation : " + message, "err");
         });
-
-        player.addListener("playback_error", ({ message }) => {
-          setStatus("Erreur de lecture : " + message, "err");
-        });
-
+        player.addListener("playback_error", ({ message }) => setStatus("Erreur lecture : " + message, "err"));
         player.connect();
       };
 
       window.onSpotifyWebPlaybackSDKReady = setupPlayer;
-      if (window.Spotify && window.Spotify.Player) {
-        setupPlayer();
-      } else if (!sdkLoading) {
+      if (window.Spotify && window.Spotify.Player) setupPlayer();
+      else if (!sdkLoading) {
         sdkLoading = true;
         const script = document.createElement("script");
         script.src = "https://sdk.scdn.co/spotify-player.js";
@@ -1254,18 +1479,48 @@
       }
     }
 
+    function startStatePoller() {
+      if (statePoller) clearInterval(statePoller);
+      statePoller = setInterval(async () => {
+        if (!player) return;
+        try {
+          const st = await player.getCurrentState();
+          if (!st) return;
+          livePosMs = st.position || 0;
+          liveDurMs = st.duration || liveDurMs;
+          setVisualPlaying(!st.paused);
+          updateProgressBars();
+        } catch {}
+      }, 300);
+    }
+
+    function updateProgressBars() {
+      const durSec = Math.max(1, Math.floor(liveDurMs / 1000));
+      const posSec = Math.min(durSec, Math.floor(livePosMs / 1000));
+      if (!isSeekingLive) {
+        $("live-slider").max = String(durSec);
+        $("live-slider").value = String(posSec);
+        $("live-cur").textContent = fmtTime(posSec);
+        $("live-dur").textContent = fmtTime(durSec);
+      }
+      if (!isSeekingCal) {
+        $("cal-slider").max = String(durSec);
+        $("cal-slider").value = String(posSec);
+        $("cal-cur").textContent = fmtTime(posSec);
+        $("cal-dur").textContent = fmtTime(durSec);
+      }
+    }
+
     async function ensureDevice() {
       if (deviceId) return deviceId;
-      for (let i = 0; i < 12; i++) {
-        await sleep(300);
-        if (deviceId) return deviceId;
-      }
-      throw new Error("Le lecteur Spotify n'est pas encore prêt. Patiente 2 secondes ou vérifie que ton compte est bien Premium.");
+      for (let i = 0; i < 12; i++) { await sleep(300); if (deviceId) return deviceId; }
+      throw new Error("Lecteur Spotify non prêt. Patiente 2 secondes ou vérifie ton compte Premium.");
     }
 
     async function playUri(uri, startMs = 0, retry = true) {
-      if (player && player.activateElement) { try { player.activateElement(); } catch {} }
+      if (player?.activateElement) { try { player.activateElement(); } catch {} }
       const dev = await ensureDevice();
+      if (player) { try { await player.setVolume(game.volume / 100); } catch {} }
       const res = await apiFetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(dev)}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -1280,17 +1535,13 @@
         await sleep(450);
         return playUri(uri, startMs, false);
       }
-      if (res.status === 403) {
-        throw new Error("Accès refusé (403) : vérifie que le compte est Premium et autorisé dans User Management sur Spotify Developer.");
-      }
-      if (!res.ok && res.status !== 204) {
-        const txt = await res.text().catch(() => "");
-        throw new Error(`Erreur lecture Spotify (${res.status}) ${txt}`);
-      }
-      if (player) { try { await player.setVolume(game.volume / 100); } catch {} }
+      if (res.status === 403) throw new Error("Accès refusé (403) : vérifie que le compte est Premium et autorisé dans User Management.");
+      if (!res.ok && res.status !== 204) throw new Error(`Erreur lecture Spotify (${res.status})`);
+      setVisualPlaying(true);
     }
 
     async function pausePlayback() {
+      setVisualPlaying(false);
       if (player) { try { await player.pause(); } catch {} }
       if (deviceId) {
         apiFetch(`https://api.spotify.com/v1/me/player/pause?device_id=${encodeURIComponent(deviceId)}`, { method: "PUT" }).catch(() => {});
@@ -1298,13 +1549,22 @@
     }
 
     async function resumePlayback() {
-      if (player && player.activateElement) { try { player.activateElement(); } catch {} }
+      if (player?.activateElement) { try { player.activateElement(); } catch {} }
       if (player) {
         try { await player.setVolume(game.volume / 100); } catch {}
-        try { await player.resume(); return; } catch {}
+        try { await player.resume(); setVisualPlaying(true); return; } catch {}
       }
       if (deviceId) {
         await apiFetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`, { method: "PUT" });
+        setVisualPlaying(true);
+      }
+    }
+
+    async function seekPlayback(ms) {
+      const target = Math.max(0, Math.round(ms));
+      if (player) { try { await player.seek(target); livePosMs = target; updateProgressBars(); return; } catch {} }
+      if (deviceId) {
+        await apiFetch(`https://api.spotify.com/v1/me/player/seek?position_ms=${target}&device_id=${encodeURIComponent(deviceId)}`, { method: "PUT" }).catch(() => {});
       }
     }
 
@@ -1320,7 +1580,11 @@
       const ratio = total > 0 ? Math.max(0, Math.min(1, remain / total)) : 1;
       const ring = $("timer-ring");
       ring.style.strokeDashoffset = String(RING_CIRC * (1 - ratio));
-      ring.className = "timer-fg" + (mode === "reveal" ? " reveal" : (remain <= 3.1 && total > 0 ? " urgent" : ""));
+      ring.className = "timer-fg" + (
+        mode === "reveal" ? " reveal" :
+        mode === "chorus" ? " chorus" :
+        (remain <= 3.1 && total > 0 ? " urgent" : "")
+      );
       $("timer-num").textContent = total > 0 ? String(Math.ceil(remain)) : "∞";
     }
 
@@ -1340,7 +1604,7 @@
         const rem = (countdownEnd - Date.now()) / 1000;
         if (mode === "mystery" && rem > 0 && rem <= 3.05) {
           const sec = Math.ceil(rem);
-          if (sec !== lastBeep) { lastBeep = sec; beep(520, 0.08, 0.06); }
+          if (sec !== lastBeep) { lastBeep = sec; tone(520, 0.08, 0.05); }
         }
         if (rem <= 0) {
           clearInterval(activeTimer);
@@ -1353,21 +1617,24 @@
       }, 100);
     }
 
-    function fadeOutAndPause(durationMs = 2500) {
+    function fadeOutAndPause(durationMs = 2400) {
+      const myGen = playGen;
       if (fadeInterval) clearInterval(fadeInterval);
       const startVol = game.volume / 100;
       const steps = 20;
       let step = 0;
       fadeInterval = setInterval(async () => {
+        if (myGen !== playGen) { clearInterval(fadeInterval); fadeInterval = null; return; }
         step++;
         const v = Math.max(0, startVol * (1 - step / steps));
         if (player) { try { await player.setVolume(v); } catch {} }
         if (step >= steps) {
           clearInterval(fadeInterval);
           fadeInterval = null;
+          if (myGen !== playGen) return;
           await pausePlayback();
           if (player) { try { await player.setVolume(startVol); } catch {} }
-          setStatus("Fin de l'extrait bonus. Clique sur « Suivant » !");
+          setStatus("Fin de l'écoute bonus. Clique sur « Suivant » !");
         }
       }, durationMs / steps);
     }
@@ -1377,22 +1644,29 @@
     // =========================================================================
     async function startExtract() {
       const idx = game.index;
-      setStatus("Recherche et lancement du morceau sur Spotify...");
+      const myGen = ++playGen;
+      clearAllTimers();
+      setStatus("Lancement du morceau sur Spotify…");
       $("btn-play").disabled = true;
       try {
         const meta = await resolveTrack(idx);
-        if (!meta) throw new Error("Titre introuvable sur Spotify. Ouvre « Préparer les 50 titres » pour choisir un lien manuel.");
+        if (myGen !== playGen) return;
+        if (!meta) throw new Error("Titre introuvable. Ouvre « Préparer les 50 titres » pour mettre un lien manuel.");
         currentTrackMeta = meta;
-        const startSec = Number(overrides[idx]?.startSec || 0);
+        liveDurMs = meta.durationMs || liveDurMs;
+        const startSec = getMysteryStartSec(idx, meta);
         await playUri(meta.uri, startSec * 1000);
+        if (myGen !== playGen) return;
+
+        $("live-bar").classList.remove("hidden");
         mysteryStarted = true;
-        phase = "mystery";
         if (revealed) {
           startAfterRevealTimer();
-          setStatus("Lecture relancée !", "ok");
+          setStatus(`Lecture lancée (${fmtTime(startSec)}).`, "ok");
         } else {
+          phase = "mystery";
           $("mystery-sub").textContent = "Écoutez bien… qui trouve l'artiste et le titre ?";
-          setStatus("Chrono mystère en cours…", "ok");
+          setStatus(`Extrait mystère en cours (départ ${fmtTime(startSec)})`, "ok");
           startCountdown(game.mysterySec, "Mystère", "mystery", onMysteryEnd);
         }
       } catch (e) {
@@ -1402,17 +1676,52 @@
       }
     }
 
+    async function playChorus() {
+      const idx = game.index;
+      const myGen = ++playGen;
+      clearAllTimers();
+      $("btn-chorus").disabled = true;
+      try {
+        const meta = await resolveTrack(idx);
+        if (myGen !== playGen) return;
+        if (!meta) throw new Error("Titre introuvable sur Spotify.");
+        currentTrackMeta = meta;
+        liveDurMs = meta.durationMs || liveDurMs;
+        const chorusSec = getBonusStartSec(idx, meta);
+        await playUri(meta.uri, chorusSec * 1000);
+        if (myGen !== playGen) return;
+
+        $("live-bar").classList.remove("hidden");
+        mysteryStarted = true;
+        if (revealed) {
+          setStatus(`Refrain en cours (départ ${fmtTime(chorusSec)}) !`, "ok");
+          startAfterRevealTimer("Refrain", "chorus");
+        } else {
+          phase = "chorus";
+          $("mystery-sub").textContent = "Indice bonus : voici le refrain !";
+          setStatus(`Refrain lancé en indice (départ ${fmtTime(chorusSec)}).`, "ok");
+          startCountdown(game.mysterySec, "Refrain", "chorus", onMysteryEnd);
+        }
+      } catch (e) {
+        setStatus(e.message, "err");
+      } finally {
+        $("btn-chorus").disabled = false;
+      }
+    }
+
     async function onMysteryEnd() {
-      beep(880, 0.22, 0.09);
+      const myGen = playGen;
+      tone(880, 0.22, 0.08, 0, "triangle");
       if (game.endMode === "pause") {
         await pausePlayback();
+        if (myGen !== playGen) return;
         phase = "paused_end";
         $("timer-label").textContent = "Temps écoulé";
-        $("mystery-sub").textContent = "Annoncez vos réponses, puis cliquez sur « Révéler & écouter ».";
-        setStatus("Pause auto activée — clique sur « Révéler » ou « +5 s ».");
+        $("mystery-sub").textContent = "Annoncez vos réponses, puis « 🎵 Refrain » (indice) ou « 👀 Révéler & écouter ».";
+        setStatus("Pause auto — prêt pour la révélation ou un indice refrain.");
       } else {
         phase = "soft_wait";
-        if (player) { try { await player.setVolume((game.volume / 100) * 0.45); } catch {} }
+        if (player) { try { await player.setVolume((game.volume / 100) * 0.40); } catch {} }
         $("timer-label").textContent = "Révéler ?";
         $("mystery-sub").textContent = "La musique tourne en fond : clique sur « Révéler & écouter » !";
         setStatus("Temps écoulé (mode fond sonore).");
@@ -1421,24 +1730,26 @@
 
     async function playExtra5s() {
       if (revealed) return;
+      const myGen = ++playGen;
+      clearAllTimers();
       try {
         if (!mysteryStarted) { await startExtract(); return; }
         await resumePlayback();
         phase = "extra";
         setStatus("+5 secondes d'extrait…", "ok");
         startCountdown(5, "Bonus +5s", "mystery", async () => {
-          beep(880, 0.2, 0.08);
+          if (myGen !== playGen) return;
+          tone(880, 0.2, 0.07);
           await pausePlayback();
           phase = "paused_end";
           $("timer-label").textContent = "Temps écoulé";
           setStatus("Fin du bonus +5 s !");
         });
-      } catch (e) {
-        setStatus(e.message, "err");
-      }
+      } catch (e) { setStatus(e.message, "err"); }
     }
 
     async function handlePause() {
+      playGen++;
       clearAllTimers();
       await pausePlayback();
       phase = "idle";
@@ -1448,60 +1759,78 @@
     async function handleReveal() {
       const idx = game.index;
       const t = TRACKS[idx];
+      const myGen = ++playGen;
+      clearAllTimers();
+
       if (!revealed) {
         revealed = true;
+        playRevealChime();
         $("mystery-box").classList.add("hidden");
         $("reveal-box").classList.remove("hidden");
         $("rev-title").textContent = t.title;
         $("rev-artist").textContent = t.artist;
         $("rev-meta").textContent = `${t.year} · ${t.genre}` + (t.note ? ` — ${t.note}` : "");
-        $("rev-cover").src = currentTrackMeta?.cover || trackCache[idx]?.cover || "";
-        $("rev-cover").style.display = $("rev-cover").src ? "block" : "none";
+        const cover = currentTrackMeta?.cover || trackCache[idx]?.cover || "";
+        applyCover(cover);
       }
 
-      if (phase === "paused_end" || phase === "soft_wait") {
-        await resumePlayback().catch(() => {});
-        startAfterRevealTimer();
-        setStatus("Bonne ambiance ! La musique continue après la révélation.", "ok");
-      } else if (phase === "mystery" || phase === "extra") {
-        if (player) { try { await player.setVolume(game.volume / 100); } catch {} }
-        startAfterRevealTimer();
-        setStatus("Réponse révélée — la musique continue !", "ok");
-      } else {
-        // Not started yet -> start directly from track offset
-        try {
-          const meta = await resolveTrack(idx);
-          if (meta) {
-            currentTrackMeta = meta;
-            $("rev-cover").src = meta.cover || "";
-            $("rev-cover").style.display = meta.cover ? "block" : "none";
-            await playUri(meta.uri, Number(overrides[idx]?.startSec || 0) * 1000);
-            mysteryStarted = true;
-            startAfterRevealTimer();
-          }
-        } catch (e) {
-          setStatus(e.message, "err");
+      try {
+        const meta = await resolveTrack(idx);
+        if (myGen !== playGen) return;
+        if (meta) {
+          currentTrackMeta = meta;
+          liveDurMs = meta.durationMs || liveDurMs;
+          applyCover(meta.cover);
         }
+
+        if (game.bonusMode === "suite" && mysteryStarted) {
+          await resumePlayback();
+          if (myGen !== playGen) return;
+          startAfterRevealTimer("Écoute", "reveal");
+          setStatus("Réponse révélée — la musique continue !", "ok");
+        } else if (meta) {
+          const bonusSec = getBonusStartSec(idx, meta);
+          await playUri(meta.uri, bonusSec * 1000);
+          if (myGen !== playGen) return;
+          $("live-bar").classList.remove("hidden");
+          mysteryStarted = true;
+          const label = game.bonusMode === "milieu" ? "Milieu" : "Refrain";
+          startAfterRevealTimer(label, "reveal");
+          setStatus(`Réponse révélée — saut au ${label.toLowerCase()} (${fmtTime(bonusSec)}) !`, "ok");
+        }
+      } catch (e) { setStatus(e.message, "err"); }
+    }
+
+    function applyCover(url) {
+      $("rev-cover").src = url || "";
+      $("rev-cover").style.display = url ? "block" : "none";
+      if (url && revealed) {
+        $("vinyl-art").src = url;
+        $("vinyl-art").style.display = "block";
+        $("vinyl-q").style.display = "none";
+      } else {
+        $("vinyl-art").style.display = "none";
+        $("vinyl-q").style.display = "block";
       }
     }
 
-    function startAfterRevealTimer() {
+    function startAfterRevealTimer(label = "Écoute", mode = "reveal") {
       phase = "reveal";
       const dur = game.afterSec;
       if (dur <= 0) {
         clearAllTimers();
-        $("timer-label").textContent = "Écoute libre";
-        setRing(1, 0, "reveal");
+        $("timer-label").textContent = "Libre";
+        setRing(1, 0, mode);
       } else {
-        startCountdown(dur, "Écoute", "reveal", () => fadeOutAndPause(2500));
+        startCountdown(dur, label, mode, () => fadeOutAndPause(2400));
       }
     }
 
     async function goToTrack(newIdx, skipOverlay = false) {
+      playGen++;
       clearAllTimers();
       await pausePlayback();
 
-      // Check inter-round screen when moving forward past 9, 19, 29, 39
       if (!skipOverlay && newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) {
         showOverlay("round", newIdx);
         return;
@@ -1529,6 +1858,7 @@
       mysteryStarted = false;
       phase = "idle";
       currentTrackMeta = trackCache[idx] || null;
+      applyCover("");
 
       $("decade-badge").textContent = `Manche ${round} · ${t.dec}`;
       $("counter-label").textContent = `Titre ${inRound} / 10 (Total ${idx + 1} / ${TRACKS.length})`;
@@ -1536,28 +1866,29 @@
 
       $("mystery-box").classList.remove("hidden");
       $("reveal-box").classList.add("hidden");
+      $("live-bar").classList.add("hidden");
       $("mystery-title").textContent = game.discreet
         ? `Titre mystère #${inRound}`
         : `[Aperçu] ${t.artist} — ${t.title}`;
       $("mystery-sub").textContent = game.discreet
         ? "Clique sur « Lancer l'extrait » pour démarrer le chrono"
-        : `${t.year} · ${t.genre} (mode TV anti-spoil désactivé)`;
+        : `${t.year} · ${t.genre} (mode anti-spoil désactivé)`;
 
       $("timer-label").textContent = "Mystère";
       setRing(game.mysterySec, game.mysterySec, "mystery");
 
-      const startSec = Number(overrides[idx]?.startSec || 0);
-      $("jump-hint").textContent = startSec > 0 ? `Départ réglé à ${startSec} s` : "";
+      $("jump-hint").textContent = `Départ : ${startModeLabel()} · Refrain : ${fmtTime(getChorusSecValue(idx))}`;
       $("host-note").innerHTML = t.note && !game.discreet
         ? `<strong>Note animateur :</strong> ${esc(t.note)}`
         : `<strong>Barème conseillé :</strong> +1 pt l'artiste, +1 pt le titre (+1 bonus année pour départager).`;
 
       $("btn-prev").disabled = idx === 0;
       $("btn-next").textContent = idx === TRACKS.length - 1 ? "Voir le podium →" : "Suivant →";
-      setStatus(trackCache[idx]?.uri ? "Prêt à lancer." : "Le titre sera cherché automatiquement sur Spotify au clic.");
+      setStatus(trackCache[idx]?.uri ? "Prêt à lancer." : "Le titre sera cherché automatiquement sur Spotify.");
     }
 
     function showOverlay(kind, nextIndex) {
+      playFanfare();
       $("play-screen").classList.add("hidden");
       $("overlay-screen").classList.remove("hidden");
 
@@ -1572,13 +1903,13 @@
       if (kind === "round") {
         const nextDec = TRACKS[nextIndex].dec;
         $("ov-title").textContent = `Fin des ${TRACKS[nextIndex - 1].dec} !`;
-        $("ov-sub").textContent = `Voici le classement avant de passer aux ${nextDec}.`;
+        $("ov-sub").textContent = `Classement provisoire avant les ${nextDec}.`;
         $("ov-action").textContent = `Lancer les ${nextDec} →`;
         $("ov-action").onclick = () => goToTrack(nextIndex, true);
         $("ov-replay").onclick = () => goToTrack(game.index, true);
       } else {
         $("ov-title").textContent = "🎉 Podium final — Bonne année !";
-        $("ov-sub").textContent = "Les 50 titres sont terminés. Bravo aux vainqueurs !";
+        $("ov-sub").textContent = "Les 50 titres sont terminés. Bravo à toute la famille !";
         $("ov-action").textContent = "Recommencer une partie";
         $("ov-action").onclick = () => {
           game.index = 0;
@@ -1597,23 +1928,27 @@
     // SCORES & SETTINGS
     // =========================================================================
     function renderTeams() {
-      $("team-list").innerHTML = game.teams.map((tm, i) => `
-        <div class="team-item">
-          <div class="team-top">
-            <span class="team-name">${esc(tm.name)}</span>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="team-score">${tm.score}</span>
-              ${game.teams.length > 1 ? `<button class="btn-danger" style="padding:3px 7px;font-size:0.74rem;" data-del="${i}" title="Supprimer">✕</button>` : ""}
+      const maxScore = Math.max(...game.teams.map(t => t.score));
+      $("team-list").innerHTML = game.teams.map((tm, i) => {
+        const isLeader = maxScore > 0 && tm.score === maxScore;
+        return `
+          <div class="team-item ${isLeader ? "leader" : ""}">
+            <div class="team-top">
+              <span class="team-name">${isLeader ? "👑 " : ""}${esc(tm.name)}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="team-score">${tm.score}</span>
+                ${game.teams.length > 1 ? `<button class="btn-danger" style="padding:3px 7px;font-size:0.74rem;" data-del="${i}" title="Supprimer">✕</button>` : ""}
+              </div>
+            </div>
+            <div class="team-btns">
+              <button data-idx="${i}" data-d="1">+1</button>
+              <button data-idx="${i}" data-d="2">+2</button>
+              <button data-idx="${i}" data-d="3">+3</button>
+              <button data-idx="${i}" data-d="-1">-1</button>
             </div>
           </div>
-          <div class="team-btns">
-            <button data-idx="${i}" data-d="1">+1</button>
-            <button data-idx="${i}" data-d="2">+2</button>
-            <button data-idx="${i}" data-d="3">+3</button>
-            <button data-idx="${i}" data-d="-1">-1</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       $("team-list").querySelectorAll("button[data-d]").forEach(btn => {
         btn.onclick = () => {
@@ -1634,16 +1969,19 @@
     }
 
     function syncSettingsUI() {
+      $("opt-startmode").value = game.startMode;
+      $("opt-bonusmode").value = game.bonusMode;
       $("opt-mystery").value = String(game.mysterySec);
       $("opt-endmode").value = game.endMode;
       $("opt-after").value = String(game.afterSec);
+      $("opt-sfx").value = game.sfx ? "1" : "0";
       $("opt-vol").value = String(game.volume);
       $("vol-val").textContent = String(game.volume);
       $("btn-discreet").textContent = `Mode TV anti-spoil : ${game.discreet ? "ON" : "OFF"}`;
     }
 
     // =========================================================================
-    // ORGANIZER MODAL (PRELOAD, OFFSETS, MANUAL URI)
+    // ORGANIZER & CALIBRATION MODAL
     // =========================================================================
     function renderTrackList() {
       const body = $("track-list-body");
@@ -1656,21 +1994,22 @@
         }
         const c = trackCache[i];
         const ov = overrides[i] || {};
+        const sVal = getStartSecValue(i);
+        const cVal = getChorusSecValue(i);
         const tag = c?.uri
-          ? `<div class="ok-tag">✓ ${esc(c.artist)} — ${esc(c.name)}</div>`
+          ? `<div class="ok-tag">✓ ${esc(c.artist)} — ${esc(c.name)}${c.durationMs ? " (" + fmtTime(c.durationMs / 1000) + ")" : ""}</div>`
           : `<div class="err-tag">Non préchargé</div>`;
         html += `
-          <div class="track-row" data-row="${i}">
+          <div class="track-row ${calibratingIdx === i ? "active-cal" : ""}" data-row="${i}">
             <div class="idx">${i + 1}</div>
-            <div>
-              <strong>${esc(t.artist)} — ${esc(t.title)}</strong>
-              ${tag}
-            </div>
-            <input type="text" data-uri="${i}" placeholder="Lien Spotify (optionnel)" value="${esc(ov.uri || "")}" />
-            <input type="number" data-sec="${i}" min="0" max="600" placeholder="0s" value="${Number(ov.startSec || 0)}" title="Seconde de départ" />
-            <div style="display:flex;gap:6px;">
-              <button class="btn-ghost" data-test="${i}" style="padding:6px 10px;font-size:0.8rem;">▶ Test</button>
-              <button class="btn-ghost" data-go="${i}" style="padding:6px 10px;font-size:0.8rem;">Aller</button>
+            <div><strong>${esc(t.artist)} — ${esc(t.title)}</strong>${tag}</div>
+            <input type="text" data-uri="${i}" placeholder="Lien Spotify" value="${esc(ov.uri || "")}" />
+            <input type="text" data-start="${i}" value="${fmtTime(sVal)}" title="Format mm:ss ou secondes" />
+            <input type="text" data-chorus="${i}" value="${fmtTime(cVal)}" title="Format mm:ss ou secondes" />
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn-ghost" data-test-start="${i}" style="padding:5px 8px;font-size:0.76rem;" title="Tester début paroles">▶ D</button>
+              <button class="btn-purple" data-test-chorus="${i}" style="padding:5px 8px;font-size:0.76rem;" title="Tester refrain">▶ R</button>
+              <button class="btn-ghost" data-go="${i}" style="padding:5px 8px;font-size:0.76rem;">Aller</button>
             </div>
           </div>
         `;
@@ -1682,10 +2021,8 @@
           const idx = Number(inp.dataset.uri);
           const val = inp.value.trim();
           overrides[idx] = overrides[idx] || {};
-          if (!val) {
-            delete overrides[idx].uri;
-            delete trackCache[idx];
-          } else {
+          if (!val) { delete overrides[idx].uri; delete trackCache[idx]; }
+          else {
             const parsed = parseSpotifyUri(val);
             if (!parsed) { alert("Lien ou URI Spotify invalide."); inp.value = ""; return; }
             overrides[idx].uri = parsed;
@@ -1698,39 +2035,58 @@
         };
       });
 
-      body.querySelectorAll("input[data-sec]").forEach(inp => {
+      body.querySelectorAll("input[data-start]").forEach(inp => {
         inp.onchange = () => {
-          const idx = Number(inp.dataset.sec);
+          const idx = Number(inp.dataset.start);
+          const sec = parseTimeInput(inp.value);
+          if (sec === null) { inp.value = fmtTime(getStartSecValue(idx)); return; }
           overrides[idx] = overrides[idx] || {};
-          overrides[idx].startSec = Math.max(0, Number(inp.value || 0));
+          overrides[idx].startSec = sec;
+          inp.value = fmtTime(sec);
           saveJSON(LS.overrides, overrides);
-          if (idx === game.index) renderTrack();
+          if (idx === game.index) $("jump-hint").textContent = `Départ : ${startModeLabel()} · Refrain : ${fmtTime(getChorusSecValue(idx))}`;
         };
       });
 
-      body.querySelectorAll("button[data-test]").forEach(btn => {
-        btn.onclick = async () => {
-          const idx = Number(btn.dataset.test);
-          btn.disabled = true;
-          try {
-            const meta = await resolveTrack(idx);
-            if (!meta) throw new Error("Introuvable sur Spotify");
-            await playUri(meta.uri, Number(overrides[idx]?.startSec || 0) * 1000);
-            $("preload-status").textContent = `Lecture test : ${meta.artist} — ${meta.name}`;
-            renderTrackList();
-          } catch (e) {
-            $("preload-status").textContent = "Erreur test : " + e.message;
-          } finally {
-            btn.disabled = false;
-          }
+      body.querySelectorAll("input[data-chorus]").forEach(inp => {
+        inp.onchange = () => {
+          const idx = Number(inp.dataset.chorus);
+          const sec = parseTimeInput(inp.value);
+          if (sec === null) { inp.value = fmtTime(getChorusSecValue(idx)); return; }
+          overrides[idx] = overrides[idx] || {};
+          overrides[idx].chorusSec = sec;
+          inp.value = fmtTime(sec);
+          saveJSON(LS.overrides, overrides);
+          if (idx === game.index) $("jump-hint").textContent = `Départ : ${startModeLabel()} · Refrain : ${fmtTime(getChorusSecValue(idx))}`;
         };
       });
 
+      const testPlay = async (idx, kind) => {
+        playGen++;
+        clearAllTimers();
+        calibratingIdx = idx;
+        $("cal-label").textContent = `#${idx + 1} ${TRACKS[idx].title}`;
+        $("cal-toggle").disabled = false;
+        $("cal-slider").disabled = false;
+        $("cal-save-start").disabled = false;
+        $("cal-save-chorus").disabled = false;
+        try {
+          const meta = await resolveTrack(idx);
+          if (!meta) throw new Error("Introuvable sur Spotify");
+          liveDurMs = meta.durationMs || liveDurMs;
+          const sec = kind === "chorus" ? getChorusSecValue(idx) : getStartSecValue(idx);
+          await playUri(meta.uri, sec * 1000);
+          $("preload-status").textContent = `Test ${kind === "chorus" ? "Refrain" : "Début"} (${fmtTime(sec)}) : ${meta.artist} — ${meta.name}`;
+          renderTrackList();
+        } catch (e) {
+          $("preload-status").textContent = "Erreur test : " + e.message;
+        }
+      };
+
+      body.querySelectorAll("button[data-test-start]").forEach(btn => { btn.onclick = () => testPlay(Number(btn.dataset.testStart), "start"); });
+      body.querySelectorAll("button[data-test-chorus]").forEach(btn => { btn.onclick = () => testPlay(Number(btn.dataset.testChorus), "chorus"); });
       body.querySelectorAll("button[data-go]").forEach(btn => {
-        btn.onclick = () => {
-          $("manage-modal").classList.add("hidden");
-          goToTrack(Number(btn.dataset.go), true);
-        };
+        btn.onclick = () => { $("manage-modal").classList.add("hidden"); goToTrack(Number(btn.dataset.go), true); };
       });
     }
 
@@ -1739,11 +2095,8 @@
       btn.disabled = true;
       let ok = 0, ko = 0;
       for (let i = 0; i < TRACKS.length; i++) {
-        $("preload-status").textContent = `Vérification ${i + 1} / ${TRACKS.length} : ${TRACKS[i].artist} — ${TRACKS[i].title}...`;
-        try {
-          const meta = await resolveTrack(i);
-          if (meta) ok++; else ko++;
-        } catch { ko++; }
+        $("preload-status").textContent = `Vérification ${i + 1} / ${TRACKS.length} : ${TRACKS[i].artist} — ${TRACKS[i].title}…`;
+        try { const meta = await resolveTrack(i); if (meta) ok++; else ko++; } catch { ko++; }
         await sleep(160);
       }
       $("preload-status").textContent = `Terminé : ${ok} trouvés, ${ko} à vérifier manuellement.`;
@@ -1760,8 +2113,8 @@
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ["#f5c85b", "#38d9a9", "#ff6b6b", "#74c0fc", "#ffffff"];
-      const parts = Array.from({ length: 130 }, () => ({
+      const colors = ["#f5c85b", "#38d9a9", "#9b87f5", "#ff6b6b", "#ffffff"];
+      const parts = Array.from({ length: 140 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * -canvas.height,
         w: 6 + Math.random() * 8,
@@ -1774,9 +2127,7 @@
       function tick() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         parts.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += 0.08;
+          p.x += p.vx; p.y += p.vy; p.rot += 0.08;
           if (p.y > canvas.height) { p.y = -12; p.x = Math.random() * canvas.width; }
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -1812,16 +2163,65 @@
       $("btn-play").onclick = startExtract;
       $("btn-pause").onclick = handlePause;
       $("btn-extra").onclick = playExtra5s;
+      $("btn-chorus").onclick = playChorus;
       $("btn-reveal").onclick = handleReveal;
       $("btn-prev").onclick = () => goToTrack(game.index - 1, true);
       $("btn-next").onclick = () => goToTrack(game.index + 1, false);
 
+      // Live seek bar
+      $("live-slider").addEventListener("input", e => {
+        isSeekingLive = true;
+        $("live-cur").textContent = fmtTime(e.target.value);
+      });
+      $("live-slider").addEventListener("change", async e => {
+        await seekPlayback(Number(e.target.value) * 1000);
+        isSeekingLive = false;
+      });
+
+      // Modal calibration controls
+      $("cal-toggle").onclick = () => isPlaying ? pausePlayback() : resumePlayback();
+      $("cal-slider").addEventListener("input", e => {
+        isSeekingCal = true;
+        $("cal-cur").textContent = fmtTime(e.target.value);
+      });
+      $("cal-slider").addEventListener("change", async e => {
+        await seekPlayback(Number(e.target.value) * 1000);
+        isSeekingCal = false;
+      });
+      $("cal-save-start").onclick = () => {
+        if (calibratingIdx === null) return;
+        const sec = Math.floor(livePosMs / 1000);
+        overrides[calibratingIdx] = overrides[calibratingIdx] || {};
+        overrides[calibratingIdx].startSec = sec;
+        saveJSON(LS.overrides, overrides);
+        $("preload-status").textContent = `✓ Début paroles de « ${TRACKS[calibratingIdx].title} » enregistré à ${fmtTime(sec)}`;
+        renderTrackList();
+        if (calibratingIdx === game.index) $("jump-hint").textContent = `Départ : ${startModeLabel()} · Refrain : ${fmtTime(getChorusSecValue(game.index))}`;
+      };
+      $("cal-save-chorus").onclick = () => {
+        if (calibratingIdx === null) return;
+        const sec = Math.floor(livePosMs / 1000);
+        overrides[calibratingIdx] = overrides[calibratingIdx] || {};
+        overrides[calibratingIdx].chorusSec = sec;
+        saveJSON(LS.overrides, overrides);
+        $("preload-status").textContent = `✓ Refrain de « ${TRACKS[calibratingIdx].title} » enregistré à ${fmtTime(sec)}`;
+        renderTrackList();
+        if (calibratingIdx === game.index) $("jump-hint").textContent = `Départ : ${startModeLabel()} · Refrain : ${fmtTime(getChorusSecValue(game.index))}`;
+      };
+
+      // Settings listeners
       $("btn-discreet").onclick = () => {
         game.discreet = !game.discreet;
         saveJSON(LS.game, game);
         syncSettingsUI();
         renderTrack();
       };
+      $("opt-startmode").onchange = e => {
+        game.startMode = e.target.value;
+        saveJSON(LS.game, game);
+        $("jump-hint").textContent = `Départ : ${startModeLabel()} · Refrain : ${fmtTime(getChorusSecValue(game.index))}`;
+      };
+      $("opt-bonusmode").onchange = e => { game.bonusMode = e.target.value; saveJSON(LS.game, game); };
       $("opt-mystery").onchange = e => {
         game.mysterySec = Number(e.target.value);
         saveJSON(LS.game, game);
@@ -1829,6 +2229,7 @@
       };
       $("opt-endmode").onchange = e => { game.endMode = e.target.value; saveJSON(LS.game, game); };
       $("opt-after").onchange = e => { game.afterSec = Number(e.target.value); saveJSON(LS.game, game); };
+      $("opt-sfx").onchange = e => { game.sfx = e.target.value === "1"; saveJSON(LS.game, game); };
       $("opt-vol").oninput = e => {
         game.volume = Number(e.target.value);
         $("vol-val").textContent = String(game.volume);
@@ -1836,6 +2237,7 @@
         if (player) { try { player.setVolume(game.volume / 100); } catch {} }
       };
 
+      // Teams
       $("btn-add-team").onclick = () => {
         const name = $("new-team").value.trim();
         if (!name) return;
@@ -1845,7 +2247,6 @@
         renderTeams();
       };
       $("new-team").onkeydown = e => { if (e.key === "Enter") $("btn-add-team").click(); };
-
       $("btn-reset-game").onclick = () => {
         if (!confirm("Remettre les scores à 0 et repartir au titre #1 ?")) return;
         game.index = 0;
@@ -1855,10 +2256,21 @@
         goToTrack(0, true);
       };
 
+      // Modal open/close & import/export
       $("btn-manage").onclick = () => { renderTrackList(); $("manage-modal").classList.remove("hidden"); };
       $("btn-close-modal").onclick = () => $("manage-modal").classList.add("hidden");
       $("btn-preload").onclick = preloadAll;
-
+      $("btn-reset-ts").onclick = () => {
+        if (!confirm("Réinitialiser tous les minutages Début/Refrain aux valeurs par défaut (en gardant tes liens Spotify manuels) ?")) return;
+        Object.keys(overrides).forEach(k => {
+          delete overrides[k].startSec;
+          delete overrides[k].chorusSec;
+          if (!Object.keys(overrides[k]).length) delete overrides[k];
+        });
+        saveJSON(LS.overrides, overrides);
+        renderTrackList();
+        renderTrack();
+      };
       $("btn-export-cfg").onclick = () => {
         const blob = new Blob([JSON.stringify({ overrides, cache: trackCache }, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
@@ -1879,22 +2291,20 @@
         } catch { $("preload-status").textContent = "Fichier JSON invalide."; }
       };
 
+      // Keyboard shortcuts
       window.addEventListener("keydown", e => {
         if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
         if ($("game-view").classList.contains("hidden") || !$("manage-modal").classList.contains("hidden")) return;
         if (e.code === "Space") {
           e.preventDefault();
-          if (phase === "mystery" || phase === "extra" || phase === "reveal") handlePause();
+          if (isPlaying) handlePause();
+          else if (mysteryStarted && (phase === "idle" || phase === "paused_end")) resumePlayback();
           else startExtract();
-        } else if (e.key.toLowerCase() === "r") {
-          handleReveal();
-        } else if (e.key === "ArrowRight") {
-          goToTrack(game.index + 1, false);
-        } else if (e.key === "ArrowLeft") {
-          goToTrack(game.index - 1, true);
-        } else if (e.key === "+") {
-          playExtra5s();
-        }
+        } else if (e.key.toLowerCase() === "r") handleReveal();
+        else if (e.key.toLowerCase() === "c") playChorus();
+        else if (e.key === "ArrowRight") goToTrack(game.index + 1, false);
+        else if (e.key === "ArrowLeft") goToTrack(game.index - 1, true);
+        else if (e.key === "+") playExtra5s();
       });
 
       // Handle OAuth callback
