@@ -502,7 +502,23 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .team-name { font-weight: 700; font-size: 0.96rem; }
+    .team-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 1px 5px;
+      margin-left: -5px;
+      transition: background 0.15s ease;
+    }
+    .team-name:hover { background: rgba(255, 255, 255, 0.08); }
+    .team-name-input {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 3px 7px;
+    }
     .team-score { font-size: 1.4rem; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
     .team-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .team-btns button {
@@ -830,6 +846,8 @@
             <div class="field">
               <label for="opt-after">Durée écoute bonus</label>
               <select id="opt-after">
+                <option value="10">10 s + fondu</option>
+                <option value="15">15 s + fondu</option>
                 <option value="20">20 s + fondu</option>
                 <option value="30" selected>30 s + fondu</option>
                 <option value="45">45 s + fondu</option>
@@ -1934,7 +1952,7 @@
         return `
           <div class="team-item ${isLeader ? "leader" : ""}">
             <div class="team-top">
-              <span class="team-name">${isLeader ? "👑 " : ""}${esc(tm.name)}</span>
+              <span class="team-name" data-edit="${i}" title="Cliquer pour modifier le nom">${isLeader ? "👑 " : ""}${esc(tm.name)}</span>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="team-score">${tm.score}</span>
                 ${game.teams.length > 1 ? `<button class="btn-danger" style="padding:3px 7px;font-size:0.74rem;" data-del="${i}" title="Supprimer">✕</button>` : ""}
@@ -1949,6 +1967,41 @@
           </div>
         `;
       }).join("");
+
+      $("team-list").querySelectorAll(".team-name[data-edit]").forEach(el => {
+        el.onclick = () => {
+          const i = Number(el.dataset.edit);
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "team-name-input";
+          input.maxLength = 24;
+          input.value = game.teams[i].name;
+          el.replaceWith(input);
+          input.focus();
+          input.select();
+
+          let done = false;
+          const finish = (save) => {
+            if (done) return;
+            done = true;
+            if (save) {
+              const nextName = input.value.trim();
+              if (nextName) {
+                game.teams[i].name = nextName;
+                saveJSON(LS.game, game);
+              }
+            }
+            const isLeaderNow = maxScore > 0 && game.teams[i].score === maxScore;
+            el.textContent = (isLeaderNow ? "👑 " : "") + game.teams[i].name;
+            if (input.parentNode) input.replaceWith(el);
+          };
+          input.addEventListener("blur", () => finish(true));
+          input.addEventListener("keydown", e => {
+            if (e.key === "Enter") { e.preventDefault(); finish(true); }
+            else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+          });
+        };
+      });
 
       $("team-list").querySelectorAll("button[data-d]").forEach(btn => {
         btn.onclick = () => {
