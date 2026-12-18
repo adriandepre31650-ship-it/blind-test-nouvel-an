@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blind Test du Nouvel An</title>
+  <style>
+    :root {
+      --bg: #080c17;
+      --bg-card: #111829;
+      --bg-elev: #182238;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f9;
+      --muted: #98a6c0;
+      --gold: #f5c85b;
+      --gold-dim: rgba(245, 200, 91, 0.16);
+      --accent: #38d9a9;
+      --danger: #ff6b6b;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(245, 200, 91, 0.12), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(56, 217, 169, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f7d57b, #eab33d);
+      color: #14120a;
+      padding: 13px 22px;
+      font-size: 0.98rem;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
+
+    .btn-green {
+      background: linear-gradient(135deg, #3ee0b0, #1eb98a);
+      color: #062118;
+      padding: 13px 22px;
+      font-size: 0.98rem;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--text);
+      padding: 10px 15px;
+      font-size: 0.9rem;
+    }
+    .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.11); }
+
+    .btn-danger {
+      background: rgba(255, 107, 107, 0.14);
+      border-color: rgba(255, 107, 107, 0.35);
+      color: #ff9c9c;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+    }
+
+    .app {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 22px 48px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245, 200, 91, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .brand h1 { font-size: 1.15rem; letter-spacing: -0.01em; }
+    .brand small { color: var(--muted); font-size: 0.8rem; display: block; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .dot.ok { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot.warn { background: var(--gold); }
+    .dot.err { background: var(--danger); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth view */
+    .auth-box {
+      max-width: 620px;
+      margin: 48px auto;
+      text-align: center;
+      padding: 36px 28px;
+    }
+    .auth-box h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .auth-box p { color: var(--muted); margin-bottom: 22px; }
+    .uri-box {
+      background: #0a1020;
+      border: 1px dashed rgba(245, 200, 91, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 18px 0;
+      text-align: left;
+      font-size: 0.83rem;
+    }
+    .uri-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .uri-row code {
+      flex: 1;
+      word-break: break-all;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .alert {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    .alert.err {
+      background: rgba(255, 107, 107, 0.14);
+      border: 1px solid rgba(255, 107, 107, 0.4);
+      color: #ffb3b3;
+    }
+    .alert.info {
+      background: rgba(245, 200, 91, 0.1);
+      border: 1px solid rgba(245, 200, 91, 0.35);
+      color: #f9dfa0;
+    }
+
+    /* Main game grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .game-grid { grid-template-columns: 1fr; }
+    }
+
+    .round-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .decade-badge {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(245, 200, 91, 0.35);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px 0 6px;
+    }
+
+    .timer-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .timer-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 10;
+    }
+    .timer-fg {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.15s linear, stroke 0.2s ease;
+    }
+    .timer-fg.urgent { stroke: var(--danger); }
+    .timer-fg.reveal { stroke: var(--accent); }
+
+    .timer-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      z-index: 1;
+    }
+    .timer-num {
+      font-size: 3.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .timer-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .reveal-box {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid rgba(56, 217, 169, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 8px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+    .reveal-box img {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0d1424;
+      flex-shrink: 0;
+    }
+    .reveal-box h3 { font-size: 1.35rem; line-height: 1.2; margin-bottom: 4px; }
+    .reveal-box .artist { font-size: 1.05rem; color: var(--gold); font-weight: 600; }
+    .reveal-box .meta { font-size: 0.84rem; color: var(--muted); margin-top: 5px; }
+
+    .mystery-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .mystery-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .status-line {
+      font-size: 0.86rem;
+      color: var(--muted);
+      min-height: 22px;
+      margin-bottom: 12px;
+    }
+    .status-line.err { color: #ff9c9c; }
+    .status-line.ok { color: var(--accent); }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .settings-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field select, .field input[type="range"] {
+      width: 100%;
+    }
+    select, input[type="text"], input[type="number"] {
+      background: #0a1020;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+    }
+
+    /* Sidebar scores */
+    .side-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .side-title h2 { font-size: 1.05rem; }
+
+    .team-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .team-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+    .team-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .team-name { font-weight: 600; font-size: 0.96rem; }
+    .team-score {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .team-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .team-btns button {
+      flex: 1;
+      min-width: 44px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .team-btns button:hover { background: rgba(245, 200, 91, 0.18); border-color: rgba(245, 200, 91, 0.45); }
+
+    .add-team {
+      display: flex;
+      gap: 8px;
+    }
+    .add-team input { flex: 1; }
+
+    .host-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(245, 200, 91, 0.08);
+      border: 1px solid rgba(245, 200, 91, 0.25);
+      font-size: 0.82rem;
+      color: #f9dfa0;
+    }
+
+    .shortcuts {
+      margin-top: 14px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    kbd {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    /* Overlay screens (inter-round & podium) */
+    .overlay-panel {
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .overlay-panel h2 { font-size: 2rem; margin-bottom: 8px; color: var(--gold); }
+    .overlay-panel p { color: var(--muted); margin-bottom: 24px; }
+    .rank-list {
+      max-width: 480px;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 13px 18px;
+      border-radius: 13px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .rank-row.first {
+      border-color: rgba(245, 200, 91, 0.6);
+      background: rgba(245, 200, 91, 0.12);
+    }
+
+    /* Organizer Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.78);
+      backdrop-filter: blur(5px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: min(960px, 100%);
+      max-height: 88vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 16px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 36px minmax(180px, 1.2fr) minmax(150px, 1fr) 86px auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    @media (max-width: 780px) {
+      .track-row { grid-template-columns: 1fr; }
+    }
+    .track-row .idx { color: var(--muted); font-weight: 700; }
+    .track-row .ok-tag { color: var(--accent); font-size: 0.76rem; }
+    .track-row .err-tag { color: #ff9c9c; font-size: 0.76rem; }
+    .track-row input[type="number"] { width: 76px; }
+    .decade-sep {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" class="hidden"></canvas>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">🎵</div>
+        <div>
+          <h1>Blind Test du Nouvel An</h1>
+          <small>Années 80 à 2020 · 50 titres via Spotify</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill" id="sdk-pill"><span class="dot" id="sdk-dot"></span><span id="sdk-text">Non connecté</span></span>
+        <button class="btn-ghost hidden" id="btn-discreet">Mode TV anti-spoil : ON</button>
+        <button class="btn-ghost hidden" id="btn-manage">Préparer les 50 titres</button>
+        <button class="btn-danger hidden" id="btn-logout">Déconnexion</button>
+      </div>
+    </header>
+
+    <!-- AUTH VIEW -->
+    <section class="card auth-box" id="auth-view">
+      <h2>Prêt pour le réveillon ?</h2>
+      <p>Connecte un compte <strong>Spotify Premium</strong> pour lancer les 50 morceaux (sans coupure de droits d'auteur) avec chrono mystère et écoute après révélation.</p>
+
+      <div class="uri-box">
+        <strong>Redirect URI détectée (à coller exactement dans Spotify Developer Dashboard) :</strong>
+        <div class="uri-row">
+          <code id="detected-uri"></code>
+          <button class="btn-ghost" id="btn-copy-uri">Copier</button>
+        </div>
+      </div>
+
+      <button class="btn-green" id="btn-login" style="font-size:1.05rem;padding:15px 28px;">
+        Se connecter avec Spotify
+      </button>
+
+      <div class="alert info hidden" id="file-warning">
+        ⚠️ Cette page est ouverte en local (<code>file://</code>). Spotify refuse l'authentification depuis un fichier local : héberge-la sur <strong>GitHub Pages</strong> (<code>https://...</code>) ou ouvre-la via <code>http://127.0.0.1:3000</code>.
+      </div>
+      <div class="alert err hidden" id="auth-error"></div>
+
+      <p style="margin-top:20px;font-size:0.82rem;margin-bottom:0;">
+        Astuce : utilise un ordinateur (Chrome, Edge, Firefox ou Safari). Évite l'iPhone/iPad, où Spotify bloque souvent le lancement audio automatique.
+      </p>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section class="game-grid hidden" id="game-view">
+      <main class="card" id="main-card">
+        <!-- Active track screen -->
+        <div id="play-screen">
+          <div class="round-meta">
+            <span class="decade-badge" id="decade-badge">Manche 1 · Années 80</span>
+            <span style="color:var(--muted);font-weight:600;" id="counter-label">Titre 1 / 10 (Total 1 / 50)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+          <div class="stage">
+            <div class="timer-wrap">
+              <svg class="timer-svg" viewBox="0 0 210 210">
+                <circle class="timer-bg" cx="105" cy="105" r="94" />
+                <circle class="timer-fg" id="timer-ring" cx="105" cy="105" r="94" stroke-dasharray="590.62" stroke-dashoffset="0" />
+              </svg>
+              <div class="timer-center">
+                <span class="timer-num" id="timer-num">15</span>
+                <span class="timer-label" id="timer-label">Mystère</span>
+              </div>
+            </div>
+
+            <div id="mystery-box">
+              <div class="mystery-title" id="mystery-title">Titre mystère #1</div>
+              <div class="mystery-sub" id="mystery-sub">Clique sur « Lancer l'extrait » pour démarrer le chrono</div>
+            </div>
+
+            <div class="reveal-box hidden" id="reveal-box">
+              <img id="rev-cover" src="" alt="Pochette album" />
+              <div>
+                <h3 id="rev-title">—</h3>
+                <div class="artist" id="rev-artist">—</div>
+                <div class="meta" id="rev-meta">—</div>
+              </div>
+            </div>
+
+            <div class="status-line" id="status-line"></div>
+
+            <div class="controls">
+              <button class="btn-primary" id="btn-play">▶ Lancer l'extrait</button>
+              <button class="btn-ghost" id="btn-pause">⏸ Pause</button>
+              <button class="btn-ghost" id="btn-extra">+5 s</button>
+              <button class="btn-green" id="btn-reveal">👀 Révéler &amp; écouter</button>
+            </div>
+
+            <div class="nav-row">
+              <button class="btn-ghost" id="btn-prev">← Précédent</button>
+              <span style="font-size:0.8rem;color:var(--muted);" id="jump-hint"></span>
+              <button class="btn-primary" id="btn-next">Suivant →</button>
+            </div>
+          </div>
+
+          <div class="settings-bar">
+            <div class="field">
+              <label for="opt-mystery">Chrono mystère</label>
+              <select id="opt-mystery">
+                <option value="10">10 secondes</option>
+                <option value="12">12 secondes</option>
+                <option value="15" selected>15 secondes</option>
+                <option value="20">20 secondes</option>
+                <option value="25">25 secondes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-endmode">À la fin du chrono</label>
+              <select id="opt-endmode">
+                <option value="pause" selected>Mettre en pause (idéal famille)</option>
+                <option value="soft">Laisser tourner en fond</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-after">Écoute après révélation</label>
+              <select id="opt-after">
+                <option value="30" selected>30 s + fondu doux</option>
+                <option value="15">15 s + fondu doux</option>
+                <option value="45">45 s + fondu doux</option>
+                <option value="0">Libre (sans arrêt)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="opt-vol">Volume (<span id="vol-val">80</span> %)</label>
+              <input type="range" id="opt-vol" min="10" max="100" value="80" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Inter-round / Podium screen -->
+        <div class="overlay-panel hidden" id="overlay-screen">
+          <h2 id="ov-title">Fin de manche !</h2>
+          <p id="ov-sub">Classement provisoire</p>
+          <div class="rank-list" id="ov-ranks"></div>
+          <div class="controls">
+            <button class="btn-primary" id="ov-action">Passer à la manche suivante →</button>
+            <button class="btn-ghost" id="ov-replay">Revenir aux questions</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- SIDEBAR SCORES -->
+      <aside class="card">
+        <div class="side-title">
+          <h2>Scores</h2>
+          <button class="btn-ghost" id="btn-reset-game" style="padding:5px 10px;font-size:0.78rem;">Réinitialiser</button>
+        </div>
+        <div class="team-list" id="team-list"></div>
+        <div class="add-team">
+          <input type="text" id="new-team" placeholder="Nouvelle équipe..." maxlength="24" />
+          <button class="btn-ghost" id="btn-add-team">+</button>
+        </div>
+
+        <div class="host-note" id="host-note">
+          <strong>Barème conseillé :</strong> +1 pt l'artiste, +1 pt le titre (+1 bonus année pour départager).
+        </div>
+
+        <div class="shortcuts">
+          <strong>Raccourcis clavier :</strong><br />
+          <kbd>Espace</kbd> Lire / Pause · <kbd>R</kbd> Révéler<br />
+          <kbd>→</kbd> Suivant · <kbd>←</kbd> Précédent · <kbd>+</kbd> +5 s
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- ORGANIZER MODAL -->
+  <div class="modal-backdrop hidden" id="manage-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:1.15rem;">Préparer &amp; vérifier les 50 titres</h2>
+          <small style="color:var(--muted);" id="preload-status">Clique sur « Précharger les 50 » pour vérifier que chaque titre est bien trouvé sur Spotify.</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-preload">Précharger les 50</button>
+          <button class="btn-ghost" id="btn-export-cfg">Exporter réglages</button>
+          <button class="btn-ghost" id="btn-import-cfg">Importer</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" />
+          <button class="btn-ghost" id="btn-close-modal">Fermer</button>
+        </div>
+      </div>
+      <div class="modal-body" id="track-list-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG & LISTE DES 50 TITRES (80s -> 2020s)
+    // =========================================================================
+    const CLIENT_ID = "e0c48039e6c048efb7b7ff32f650ab91";
+    const REDIRECT_URI = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
+    const SCOPES = [
+      "streaming",
+      "user-read-email",
+      "user-read-private",
+      "user-modify-playback-state",
+      "user-read-playback-state"
+    ].join(" ");
+    const RING_CIRC = 2 * Math.PI * 94;
+
+    const TRACKS = [
+      // Années 80
+      { dec: "Années 80", artist: "Michael Jackson", qArtist: "Michael Jackson", title: "Billie Jean", year: "1982/1983", genre: "Pop / Funk", note: "Intro de batterie culte." },
+      { dec: "Années 80", artist: "Indochine", qArtist: "Indochine", title: "L'Aventurier", year: "1982", genre: "New wave / Rock FR" },
+      { dec: "Années 80", artist: "Toto", qArtist: "Toto", title: "Africa", year: "1982", genre: "Soft rock" },
+      { dec: "Années 80", artist: "Jean-Jacques Goldman", qArtist: "Jean-Jacques Goldman", title: "Quand la musique est bonne", year: "1982", genre: "Variété / Rock FR" },
+      { dec: "Années 80", artist: "Eurythmics", qArtist: "Eurythmics", title: "Sweet Dreams (Are Made of This)", year: "1983", genre: "Synth-pop" },
+      { dec: "Années 80", artist: "a-ha", qArtist: "a-ha", title: "Take On Me", year: "1985", genre: "Synth-pop" },
+      { dec: "Années 80", artist: "Renaud", qArtist: "Renaud", title: "Mistral gagnant", year: "1985", genre: "Chanson française" },
+      { dec: "Années 80", artist: "Bon Jovi", qArtist: "Bon Jovi", title: "Livin' on a Prayer", year: "1986", genre: "Hard rock" },
+      { dec: "Années 80", artist: "Images", qArtist: "Images", title: "Les Démons de minuit", year: "1986", genre: "Variété / Pop 80s FR" },
+      { dec: "Années 80", artist: "Whitney Houston", qArtist: "Whitney Houston", title: "I Wanna Dance with Somebody", year: "1987", genre: "Pop / Dance" },
+      // Années 90
+      { dec: "Années 90", artist: "Nirvana", qArtist: "Nirvana", title: "Smells Like Teen Spirit", year: "1991", genre: "Grunge / Rock" },
+      { dec: "Années 90", artist: "Mylène Farmer", qArtist: "Mylène Farmer", title: "Désenchantée", year: "1991", genre: "Pop / Variété FR" },
+      { dec: "Années 90", artist: "IAM", qArtist: "IAM", title: "Je danse le Mia", year: "1993/1994", genre: "Rap FR" },
+      { dec: "Années 90", artist: "Céline Dion", qArtist: "Céline Dion", title: "Pour que tu m'aimes encore", year: "1995", genre: "Variété FR" },
+      { dec: "Années 90", artist: "Coolio feat. L.V.", qArtist: "Coolio", title: "Gangsta's Paradise", year: "1995", genre: "Rap US" },
+      { dec: "Années 90", artist: "Oasis", qArtist: "Oasis", title: "Wonderwall", year: "1995", genre: "Britpop / Rock" },
+      { dec: "Années 90", artist: "Gala", qArtist: "Gala", title: "Freed from Desire", year: "1996", genre: "Eurodance" },
+      { dec: "Années 90", artist: "Spice Girls", qArtist: "Spice Girls", title: "Wannabe", year: "1996", genre: "Pop" },
+      { dec: "Années 90", artist: "Louise Attaque", qArtist: "Louise Attaque", title: "J't'emmène au vent", year: "1997", genre: "Folk-rock FR" },
+      { dec: "Années 90", artist: "Zebda", qArtist: "Zebda", title: "Tomber la chemise", year: "1998/1999", genre: "Rock / Ragga festif FR" },
+      // Années 2000
+      { dec: "Années 2000", artist: "Daft Punk", qArtist: "Daft Punk", title: "One More Time", year: "2000", genre: "House / French Touch" },
+      { dec: "Années 2000", artist: "Eminem", qArtist: "Eminem", title: "Lose Yourself", year: "2002", genre: "Rap US" },
+      { dec: "Années 2000", artist: "Calogero", qArtist: "Calogero", title: "En apesanteur", year: "2002", genre: "Variété / Pop FR" },
+      { dec: "Années 2000", artist: "Kyo", qArtist: "Kyo", title: "Dernière danse", year: "2002/2003", genre: "Pop-rock FR" },
+      { dec: "Années 2000", artist: "Beyoncé feat. Jay-Z", qArtist: "Beyoncé", title: "Crazy in Love", year: "2003", genre: "R&B / Pop" },
+      { dec: "Années 2000", artist: "Daddy Yankee", qArtist: "Daddy Yankee", title: "Gasolina", year: "2004", genre: "Reggaeton" },
+      { dec: "Années 2000", artist: "Diam's", qArtist: "Diam's", title: "La Boulette", year: "2006", genre: "Rap FR" },
+      { dec: "Années 2000", artist: "Amy Winehouse", qArtist: "Amy Winehouse", title: "Rehab", year: "2006", genre: "Soul / R&B" },
+      { dec: "Années 2000", artist: "Christophe Maé", qArtist: "Christophe Maé", title: "On s'attache", year: "2007", genre: "Pop / Chanson FR" },
+      { dec: "Années 2000", artist: "Black Eyed Peas", qArtist: "Black Eyed Peas", title: "I Gotta Feeling", year: "2009", genre: "Électro-pop" },
+      // Années 2010
+      { dec: "Années 2010", artist: "Adele", qArtist: "Adele", title: "Rolling in the Deep", year: "2010", genre: "Soul / Pop" },
+      { dec: "Années 2010", artist: "Gotye feat. Kimbra", qArtist: "Gotye", title: "Somebody That I Used to Know", year: "2011", genre: "Indie pop" },
+      { dec: "Années 2010", artist: "Stromae", qArtist: "Stromae", title: "Papaoutai", year: "2013", genre: "Électro-pop FR" },
+      { dec: "Années 2010", artist: "Avicii", qArtist: "Avicii", title: "Wake Me Up", year: "2013", genre: "Électro / Folk-EDM" },
+      { dec: "Années 2010", artist: "Gims", qArtist: "Gims", title: "Bella", year: "2013", genre: "Pop urbaine / Latin pop FR", altQuery: "Bella Maître Gims" },
+      { dec: "Années 2010", artist: "Kendji Girac", qArtist: "Kendji Girac", title: "Color Gitano", year: "2014", genre: "Pop gipsy FR" },
+      { dec: "Années 2010", artist: "Mark Ronson feat. Bruno Mars", qArtist: "Mark Ronson", title: "Uptown Funk", year: "2014", genre: "Funk / Pop" },
+      { dec: "Années 2010", artist: "Orelsan", qArtist: "Orelsan", title: "Basique", year: "2017", genre: "Rap FR" },
+      { dec: "Années 2010", artist: "Imagine Dragons", qArtist: "Imagine Dragons", title: "Believer", year: "2017", genre: "Pop-rock" },
+      { dec: "Années 2010", artist: "Clara Luciani", qArtist: "Clara Luciani", title: "La Grenade", year: "2018", genre: "Pop-rock FR" },
+      // Années 2020
+      { dec: "Années 2020", artist: "The Weeknd", qArtist: "The Weeknd", title: "Save Your Tears", year: "2020", genre: "Synth-pop" },
+      { dec: "Années 2020", artist: "Grand Corps Malade & Camille Lellouche", qArtist: "Grand Corps Malade", title: "Mais je t'aime", year: "2020", genre: "Slam / Chanson FR" },
+      { dec: "Années 2020", artist: "13 Organisé", qArtist: "13 Organisé", title: "Bande organisée", year: "2020", genre: "Rap FR", altQuery: "Bande organisée Jul SCH", note: "Couplets parfois crus : tu peux régler le départ (en secondes) sur le refrain dans « Préparer les 50 titres »." },
+      { dec: "Années 2020", artist: "Kungs", qArtist: "Kungs", title: "Never Going Home", year: "2021", genre: "Électro / House FR" },
+      { dec: "Années 2020", artist: "Harry Styles", qArtist: "Harry Styles", title: "As It Was", year: "2022", genre: "Pop" },
+      { dec: "Années 2020", artist: "Miley Cyrus", qArtist: "Miley Cyrus", title: "Flowers", year: "2023", genre: "Pop / Disco-pop" },
+      { dec: "Années 2020", artist: "Zaho de Sagazan", qArtist: "Zaho de Sagazan", title: "La Symphonie des éclairs", year: "2023", genre: "Chanson / Électro FR" },
+      { dec: "Années 2020", artist: "Pierre Garnier", qArtist: "Pierre Garnier", title: "Ceux qu'on était", year: "2024", genre: "Pop / Variété FR" },
+      { dec: "Années 2020", artist: "Benson Boone", qArtist: "Benson Boone", title: "Beautiful Things", year: "2024", genre: "Pop-rock" },
+      { dec: "Années 2020", artist: "Bad Bunny", qArtist: "Bad Bunny", title: "DtMF", year: "2025", genre: "Musique latine / Reggaeton", note: "Plus difficile pour les plus âgés, idéal pour départager." }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const LS = {
+      token: "bt2026_access_token",
+      refresh: "bt2026_refresh_token",
+      expires: "bt2026_expires_at",
+      verifier: "bt2026_pkce_verifier",
+      oauthState: "bt2026_oauth_state",
+      cache: "bt2026_track_cache",
+      overrides: "bt2026_track_overrides",
+      game: "bt2026_game_state"
+    };
+
+    let player = null;
+    let deviceId = null;
+    let sdkLoading = false;
+    let audioCtx = null;
+
+    let trackCache = loadJSON(LS.cache, {});
+    let overrides = loadJSON(LS.overrides, {}); // { [idx]: { uri?, startSec? } }
+    let game = loadJSON(LS.game, {
+      index: 0,
+      teams: [
+        { name: "Équipe 1", score: 0 },
+        { name: "Équipe 2", score: 0 }
+      ],
+      discreet: true,
+      mysterySec: 15,
+      endMode: "pause",
+      afterSec: 30,
+      volume: 80
+    });
+
+    let revealed = false;
+    let phase = "idle"; // idle | mystery | extra | paused_end | reveal | soft_wait
+    let mysteryStarted = false;
+    let activeTimer = null;
+    let fadeInterval = null;
+    let countdownEnd = 0;
+    let currentTrackMeta = null;
+    let confettiAnim = null;
+
+    // =========================================================================
+    // UTILS
+    // =========================================================================
+    function $(id) { return document.getElementById(id); }
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+    function norm(s) {
+      return String(s || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function setStatus(msg, type = "") {
+      const el = $("status-line");
+      el.textContent = msg;
+      el.className = "status-line" + (type ? " " + type : "");
+    }
+    function setPill(text, state) {
+      $("sdk-text").textContent = text;
+      $("sdk-dot").className = "dot" + (state ? " " + state : "");
+    }
+
+    function parseSpotifyUri(input) {
+      const s = String(input || "").trim();
+      const m1 = s.match(/^spotify:track:([A-Za-z0-9]+)$/);
+      if (m1) return "spotify:track:" + m1[1];
+      const m2 = s.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/([A-Za-z0-9]+)/i);
+      if (m2) return "spotify:track:" + m2[1];
+      return null;
+    }
+
+    function beep(freq = 660, dur = 0.12, vol = 0.08) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    // =========================================================================
+    // PKCE OAUTH
+    // =========================================================================
+    function randomString(len) {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, x => chars[x % chars.length]).join("");
+    }
+
+    async function sha256(plain) {
+      const data = new TextEncoder().encode(plain);
+      return crypto.subtle.digest("SHA-256", data);
+    }
+
+    function base64url(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let str = "";
+      bytes.forEach(b => str += String.fromCharCode(b));
+      return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    async function startLogin() {
+      if (!window.crypto || !window.crypto.subtle) {
+        showAuthError("Web Crypto indisponible : ouvre cette page en HTTPS (GitHub Pages) ou sur http://127.0.0.1.");
+        return;
+      }
+      const verifier = randomString(64);
+      const state = randomString(16);
+      const challenge = base64url(await sha256(verifier));
+      localStorage.setItem(LS.verifier, verifier);
+      localStorage.setItem(LS.oauthState, state);
+
+      const params = new URLSearchParams({
+        client_id: CLIENT_ID,
+        response_type: "code",
+        redirect_uri: REDIRECT_URI,
+        code_challenge_method: "S256",
+        code_challenge: challenge,
+        scope: SCOPES,
+        state
+      });
+      window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
+    }
+
+    async function exchangeCode(code, state) {
+      const expected = localStorage.getItem(LS.oauthState);
+      const verifier = localStorage.getItem(LS.verifier);
+      if (!verifier || (expected && state !== expected)) {
+        throw new Error("Vérification de session OAuth invalide. Réessaie de te connecter.");
+      }
+      const res = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: CLIENT_ID,
+          grant_type: "authorization_code",
+          code,
+          redirect_uri: REDIRECT_URI,
+          code_verifier: verifier
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error_description || data.error || "Échec d'échange du token.");
+      storeTokens(data);
+      localStorage.removeItem(LS.verifier);
+      localStorage.removeItem(LS.oauthState);
+    }
+
+    function storeTokens(data) {
+      localStorage.setItem(LS.token, data.access_token);
+      if (data.refresh_token) localStorage.setItem(LS.refresh, data.refresh_token);
+      const expiresAt = Date.now() + (Number(data.expires_in || 3600) - 60) * 1000;
+      localStorage.setItem(LS.expires, String(expiresAt));
+    }
+
+    async function ensureValidToken() {
+      const tok = localStorage.getItem(LS.token);
+      const exp = Number(localStorage.getItem(LS.expires) || 0);
+      if (tok && Date.now() < exp) return tok;
+
+      const rt = localStorage.getItem(LS.refresh);
+      if (!rt) return null;
+
+      try {
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            client_id: CLIENT_ID,
+            grant_type: "refresh_token",
+            refresh_token: rt
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) return null;
+        storeTokens(data);
+        return data.access_token;
+      } catch {
+        return null;
+      }
+    }
+
+    function logout() {
+      clearAllTimers();
+      if (player) { try { player.disconnect(); } catch {} player = null; }
+      deviceId = null;
+      localStorage.removeItem(LS.token);
+      localStorage.removeItem(LS.refresh);
+      localStorage.removeItem(LS.expires);
+      localStorage.removeItem(LS.verifier);
+      localStorage.removeItem(LS.oauthState);
+      showAuthView();
+    }
+
+    function showAuthError(msg) {
+      const el = $("auth-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function showAuthView() {
+      $("auth-view").classList.remove("hidden");
+      $("game-view").classList.add("hidden");
+      $("btn-discreet").classList.add("hidden");
+      $("btn-manage").classList.add("hidden");
+      $("btn-logout").classList.add("hidden");
+      setPill("Non connecté", "");
+    }
+
+    function showGameView() {
+      $("auth-view").classList.add("hidden");
+      $("game-view").classList.remove("hidden");
+      $("btn-discreet").classList.remove("hidden");
+      $("btn-manage").classList.remove("hidden");
+      $("btn-logout").classList.remove("hidden");
+      syncSettingsUI();
+      renderTeams();
+      renderTrack();
+      initSpotifySDK();
+    }
+
+    // =========================================================================
+    // SPOTIFY WEB API
+    // =========================================================================
+    async function apiFetch(url, opts = {}, retry = true) {
+      const token = await ensureValidToken();
+      if (!token) throw new Error("Session Spotify expirée. Reconnecte-toi.");
+      const res = await fetch(url, {
+        ...opts,
+        headers: {
+          Authorization: "Bearer " + token,
+          ...(opts.headers || {})
+        }
+      });
+      if (res.status === 401 && retry) {
+        localStorage.setItem(LS.expires, "0");
+        const fresh = await ensureValidToken();
+        if (fresh) return apiFetch(url, opts, false);
+      }
+      if (res.status === 429 && retry) {
+        const wait = Number(res.headers.get("Retry-After") || 2) * 1000;
+        await sleep(Math.min(wait, 5000));
+        return apiFetch(url, opts, false);
+      }
+      return res;
+    }
+
+    function scoreCandidate(item, track) {
+      const tNorm = norm(track.title);
+      const aNorm = norm(track.qArtist);
+      const nameN = norm(item.name);
+      const artistsN = (item.artists || []).map(a => norm(a.name));
+      let score = 0;
+
+      if (nameN === tNorm) score += 50;
+      else if (nameN.includes(tNorm) || tNorm.includes(nameN.split(" ")[0])) score += 20;
+
+      if (artistsN.some(a => a === aNorm)) score += 50;
+      else if (artistsN.some(a => a.includes(aNorm) || aNorm.includes(a))) score += 25;
+
+      const badWords = ["karaoke", "tribute", "cover", "live", "instrumental", "acoustic", "acoustique", "sped up", "slowed", "remix", "piano version", "lullaby"];
+      for (const w of badWords) {
+        if (nameN.includes(w) && !tNorm.includes(w)) score -= 35;
+      }
+      score += (item.popularity || 0) * 0.1;
+      return score;
+    }
+
+    async function resolveTrack(idx, forceSearch = false) {
+      const ov = overrides[idx] || {};
+      if (ov.uri && !forceSearch) {
+        if (trackCache[idx]?.uri === ov.uri) return trackCache[idx];
+        const id = ov.uri.split(":").pop();
+        const res = await apiFetch(`https://api.spotify.com/v1/tracks/${encodeURIComponent(id)}`);
+        if (res.ok) {
+          const item = await res.json();
+          const meta = packTrack(item);
+          trackCache[idx] = meta;
+          saveJSON(LS.cache, trackCache);
+          return meta;
+        }
+        return { uri: ov.uri, name: TRACKS[idx].title, artist: TRACKS[idx].artist, cover: "" };
+      }
+
+      if (!forceSearch && trackCache[idx]?.uri) return trackCache[idx];
+
+      const t = TRACKS[idx];
+      const queries = [
+        `${t.title.replace(/[()]/g, " ")} ${t.qArtist}`,
+        t.altQuery || `${t.title} ${t.artist.split(/feat\.|&/i)[0].trim()}`
+      ];
+
+      let best = null;
+      let bestScore = -999;
+
+      for (const q of queries) {
+        const res = await apiFetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=5`);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const items = data?.tracks?.items || [];
+        for (const item of items) {
+          const sc = scoreCandidate(item, t);
+          if (sc > bestScore) { bestScore = sc; best = item; }
+        }
+        if (bestScore >= 70) break;
+      }
+
+      if (!best) return null;
+      const meta = packTrack(best);
+      trackCache[idx] = meta;
+      saveJSON(LS.cache, trackCache);
+      return meta;
+    }
+
+    function packTrack(item) {
+      return {
+        uri: item.uri,
+        name: item.name,
+        artist: (item.artists || []).map(a => a.name).join(", "),
+        album: item.album?.name || "",
+        releaseDate: item.album?.release_date || "",
+        cover: item.album?.images?.[1]?.url || item.album?.images?.[0]?.url || ""
+      };
+    }
+
+    // =========================================================================
+    // SPOTIFY WEB PLAYBACK SDK
+    // =========================================================================
+    function initSpotifySDK() {
+      if (player) return;
+      setPill("Connexion lecteur...", "warn");
+
+      const setupPlayer = () => {
+        if (player) return;
+        player = new Spotify.Player({
+          name: "Blind Test du Nouvel An",
+          getOAuthToken: async cb => {
+            const t = await ensureValidToken();
+            if (t) cb(t);
+          },
+          volume: game.volume / 100
+        });
+
+        player.addListener("ready", ({ device_id }) => {
+          deviceId = device_id;
+          setPill("Spotify prêt", "ok");
+          setStatus("Lecteur connecté. Tu peux lancer l'extrait !", "ok");
+          apiFetch("https://api.spotify.com/v1/me/player", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ device_ids: [device_id], play: false })
+          }).catch(() => {});
+        });
+
+        player.addListener("not_ready", () => {
+          deviceId = null;
+          setPill("Lecteur hors ligne", "warn");
+        });
+
+        player.addListener("account_error", ({ message }) => {
+          setPill("Compte non Premium", "err");
+          setStatus("Compte Spotify Premium requis pour lire la musique dans le navigateur (" + message + ").", "err");
+        });
+
+        player.addListener("authentication_error", ({ message }) => {
+          setPill("Erreur auth", "err");
+          setStatus("Erreur d'authentification Spotify : " + message + ". Clique sur Déconnexion puis reconnecte-toi.", "err");
+        });
+
+        player.addListener("initialization_error", ({ message }) => {
+          setPill("Erreur lecteur", "err");
+          setStatus("Impossible d'initialiser le lecteur : " + message + ". Essaie Chrome ou Edge sur ordinateur.", "err");
+        });
+
+        player.addListener("playback_error", ({ message }) => {
+          setStatus("Erreur de lecture : " + message, "err");
+        });
+
+        player.connect();
+      };
+
+      window.onSpotifyWebPlaybackSDKReady = setupPlayer;
+      if (window.Spotify && window.Spotify.Player) {
+        setupPlayer();
+      } else if (!sdkLoading) {
+        sdkLoading = true;
+        const script = document.createElement("script");
+        script.src = "https://sdk.scdn.co/spotify-player.js";
+        script.async = true;
+        document.body.appendChild(script);
+      }
+    }
+
+    async function ensureDevice() {
+      if (deviceId) return deviceId;
+      for (let i = 0; i < 12; i++) {
+        await sleep(300);
+        if (deviceId) return deviceId;
+      }
+      throw new Error("Le lecteur Spotify n'est pas encore prêt. Patiente 2 secondes ou vérifie que ton compte est bien Premium.");
+    }
+
+    async function playUri(uri, startMs = 0, retry = true) {
+      if (player && player.activateElement) { try { player.activateElement(); } catch {} }
+      const dev = await ensureDevice();
+      const res = await apiFetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(dev)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uris: [uri], position_ms: Math.max(0, Math.round(startMs)) })
+      });
+      if (res.status === 404 && retry) {
+        await apiFetch("https://api.spotify.com/v1/me/player", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ device_ids: [dev], play: false })
+        });
+        await sleep(450);
+        return playUri(uri, startMs, false);
+      }
+      if (res.status === 403) {
+        throw new Error("Accès refusé (403) : vérifie que le compte est Premium et autorisé dans User Management sur Spotify Developer.");
+      }
+      if (!res.ok && res.status !== 204) {
+        const txt = await res.text().catch(() => "");
+        throw new Error(`Erreur lecture Spotify (${res.status}) ${txt}`);
+      }
+      if (player) { try { await player.setVolume(game.volume / 100); } catch {} }
+    }
+
+    async function pausePlayback() {
+      if (player) { try { await player.pause(); } catch {} }
+      if (deviceId) {
+        apiFetch(`https://api.spotify.com/v1/me/player/pause?device_id=${encodeURIComponent(deviceId)}`, { method: "PUT" }).catch(() => {});
+      }
+    }
+
+    async function resumePlayback() {
+      if (player && player.activateElement) { try { player.activateElement(); } catch {} }
+      if (player) {
+        try { await player.setVolume(game.volume / 100); } catch {}
+        try { await player.resume(); return; } catch {}
+      }
+      if (deviceId) {
+        await apiFetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`, { method: "PUT" });
+      }
+    }
+
+    // =========================================================================
+    // TIMERS & FADE
+    // =========================================================================
+    function clearAllTimers() {
+      if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+      if (fadeInterval) { clearInterval(fadeInterval); fadeInterval = null; }
+    }
+
+    function setRing(remain, total, mode = "mystery") {
+      const ratio = total > 0 ? Math.max(0, Math.min(1, remain / total)) : 1;
+      const ring = $("timer-ring");
+      ring.style.strokeDashoffset = String(RING_CIRC * (1 - ratio));
+      ring.className = "timer-fg" + (mode === "reveal" ? " reveal" : (remain <= 3.1 && total > 0 ? " urgent" : ""));
+      $("timer-num").textContent = total > 0 ? String(Math.ceil(remain)) : "∞";
+    }
+
+    function startCountdown(seconds, label, mode, onDone) {
+      clearAllTimers();
+      if (seconds <= 0) {
+        $("timer-label").textContent = label;
+        setRing(1, 0, mode);
+        return;
+      }
+      $("timer-label").textContent = label;
+      let lastBeep = -1;
+      countdownEnd = Date.now() + seconds * 1000;
+      setRing(seconds, seconds, mode);
+
+      activeTimer = setInterval(() => {
+        const rem = (countdownEnd - Date.now()) / 1000;
+        if (mode === "mystery" && rem > 0 && rem <= 3.05) {
+          const sec = Math.ceil(rem);
+          if (sec !== lastBeep) { lastBeep = sec; beep(520, 0.08, 0.06); }
+        }
+        if (rem <= 0) {
+          clearInterval(activeTimer);
+          activeTimer = null;
+          setRing(0, seconds, mode);
+          onDone();
+        } else {
+          setRing(rem, seconds, mode);
+        }
+      }, 100);
+    }
+
+    function fadeOutAndPause(durationMs = 2500) {
+      if (fadeInterval) clearInterval(fadeInterval);
+      const startVol = game.volume / 100;
+      const steps = 20;
+      let step = 0;
+      fadeInterval = setInterval(async () => {
+        step++;
+        const v = Math.max(0, startVol * (1 - step / steps));
+        if (player) { try { await player.setVolume(v); } catch {} }
+        if (step >= steps) {
+          clearInterval(fadeInterval);
+          fadeInterval = null;
+          await pausePlayback();
+          if (player) { try { await player.setVolume(startVol); } catch {} }
+          setStatus("Fin de l'extrait bonus. Clique sur « Suivant » !");
+        }
+      }, durationMs / steps);
+    }
+
+    // =========================================================================
+    // GAME ACTIONS
+    // =========================================================================
+    async function startExtract() {
+      const idx = game.index;
+      setStatus("Recherche et lancement du morceau sur Spotify...");
+      $("btn-play").disabled = true;
+      try {
+        const meta = await resolveTrack(idx);
+        if (!meta) throw new Error("Titre introuvable sur Spotify. Ouvre « Préparer les 50 titres » pour choisir un lien manuel.");
+        currentTrackMeta = meta;
+        const startSec = Number(overrides[idx]?.startSec || 0);
+        await playUri(meta.uri, startSec * 1000);
+        mysteryStarted = true;
+        phase = "mystery";
+        if (revealed) {
+          startAfterRevealTimer();
+          setStatus("Lecture relancée !", "ok");
+        } else {
+          $("mystery-sub").textContent = "Écoutez bien… qui trouve l'artiste et le titre ?";
+          setStatus("Chrono mystère en cours…", "ok");
+          startCountdown(game.mysterySec, "Mystère", "mystery", onMysteryEnd);
+        }
+      } catch (e) {
+        setStatus(e.message, "err");
+      } finally {
+        $("btn-play").disabled = false;
+      }
+    }
+
+    async function onMysteryEnd() {
+      beep(880, 0.22, 0.09);
+      if (game.endMode === "pause") {
+        await pausePlayback();
+        phase = "paused_end";
+        $("timer-label").textContent = "Temps écoulé";
+        $("mystery-sub").textContent = "Annoncez vos réponses, puis cliquez sur « Révéler & écouter ».";
+        setStatus("Pause auto activée — clique sur « Révéler » ou « +5 s ».");
+      } else {
+        phase = "soft_wait";
+        if (player) { try { await player.setVolume((game.volume / 100) * 0.45); } catch {} }
+        $("timer-label").textContent = "Révéler ?";
+        $("mystery-sub").textContent = "La musique tourne en fond : clique sur « Révéler & écouter » !";
+        setStatus("Temps écoulé (mode fond sonore).");
+      }
+    }
+
+    async function playExtra5s() {
+      if (revealed) return;
+      try {
+        if (!mysteryStarted) { await startExtract(); return; }
+        await resumePlayback();
+        phase = "extra";
+        setStatus("+5 secondes d'extrait…", "ok");
+        startCountdown(5, "Bonus +5s", "mystery", async () => {
+          beep(880, 0.2, 0.08);
+          await pausePlayback();
+          phase = "paused_end";
+          $("timer-label").textContent = "Temps écoulé";
+          setStatus("Fin du bonus +5 s !");
+        });
+      } catch (e) {
+        setStatus(e.message, "err");
+      }
+    }
+
+    async function handlePause() {
+      clearAllTimers();
+      await pausePlayback();
+      phase = "idle";
+      setStatus("Lecture en pause.");
+    }
+
+    async function handleReveal() {
+      const idx = game.index;
+      const t = TRACKS[idx];
+      if (!revealed) {
+        revealed = true;
+        $("mystery-box").classList.add("hidden");
+        $("reveal-box").classList.remove("hidden");
+        $("rev-title").textContent = t.title;
+        $("rev-artist").textContent = t.artist;
+        $("rev-meta").textContent = `${t.year} · ${t.genre}` + (t.note ? ` — ${t.note}` : "");
+        $("rev-cover").src = currentTrackMeta?.cover || trackCache[idx]?.cover || "";
+        $("rev-cover").style.display = $("rev-cover").src ? "block" : "none";
+      }
+
+      if (phase === "paused_end" || phase === "soft_wait") {
+        await resumePlayback().catch(() => {});
+        startAfterRevealTimer();
+        setStatus("Bonne ambiance ! La musique continue après la révélation.", "ok");
+      } else if (phase === "mystery" || phase === "extra") {
+        if (player) { try { await player.setVolume(game.volume / 100); } catch {} }
+        startAfterRevealTimer();
+        setStatus("Réponse révélée — la musique continue !", "ok");
+      } else {
+        // Not started yet -> start directly from track offset
+        try {
+          const meta = await resolveTrack(idx);
+          if (meta) {
+            currentTrackMeta = meta;
+            $("rev-cover").src = meta.cover || "";
+            $("rev-cover").style.display = meta.cover ? "block" : "none";
+            await playUri(meta.uri, Number(overrides[idx]?.startSec || 0) * 1000);
+            mysteryStarted = true;
+            startAfterRevealTimer();
+          }
+        } catch (e) {
+          setStatus(e.message, "err");
+        }
+      }
+    }
+
+    function startAfterRevealTimer() {
+      phase = "reveal";
+      const dur = game.afterSec;
+      if (dur <= 0) {
+        clearAllTimers();
+        $("timer-label").textContent = "Écoute libre";
+        setRing(1, 0, "reveal");
+      } else {
+        startCountdown(dur, "Écoute", "reveal", () => fadeOutAndPause(2500));
+      }
+    }
+
+    async function goToTrack(newIdx, skipOverlay = false) {
+      clearAllTimers();
+      await pausePlayback();
+
+      // Check inter-round screen when moving forward past 9, 19, 29, 39
+      if (!skipOverlay && newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) {
+        showOverlay("round", newIdx);
+        return;
+      }
+      if (!skipOverlay && newIdx >= TRACKS.length) {
+        showOverlay("final", TRACKS.length);
+        return;
+      }
+
+      game.index = Math.max(0, Math.min(TRACKS.length - 1, newIdx));
+      saveJSON(LS.game, game);
+      $("overlay-screen").classList.add("hidden");
+      $("play-screen").classList.remove("hidden");
+      stopConfetti();
+      renderTrack();
+    }
+
+    function renderTrack() {
+      const idx = game.index;
+      const t = TRACKS[idx];
+      const round = Math.floor(idx / 10) + 1;
+      const inRound = (idx % 10) + 1;
+
+      revealed = false;
+      mysteryStarted = false;
+      phase = "idle";
+      currentTrackMeta = trackCache[idx] || null;
+
+      $("decade-badge").textContent = `Manche ${round} · ${t.dec}`;
+      $("counter-label").textContent = `Titre ${inRound} / 10 (Total ${idx + 1} / ${TRACKS.length})`;
+      $("progress-fill").style.width = `${((idx + 1) / TRACKS.length) * 100}%`;
+
+      $("mystery-box").classList.remove("hidden");
+      $("reveal-box").classList.add("hidden");
+      $("mystery-title").textContent = game.discreet
+        ? `Titre mystère #${inRound}`
+        : `[Aperçu] ${t.artist} — ${t.title}`;
+      $("mystery-sub").textContent = game.discreet
+        ? "Clique sur « Lancer l'extrait » pour démarrer le chrono"
+        : `${t.year} · ${t.genre} (mode TV anti-spoil désactivé)`;
+
+      $("timer-label").textContent = "Mystère";
+      setRing(game.mysterySec, game.mysterySec, "mystery");
+
+      const startSec = Number(overrides[idx]?.startSec || 0);
+      $("jump-hint").textContent = startSec > 0 ? `Départ réglé à ${startSec} s` : "";
+      $("host-note").innerHTML = t.note && !game.discreet
+        ? `<strong>Note animateur :</strong> ${esc(t.note)}`
+        : `<strong>Barème conseillé :</strong> +1 pt l'artiste, +1 pt le titre (+1 bonus année pour départager).`;
+
+      $("btn-prev").disabled = idx === 0;
+      $("btn-next").textContent = idx === TRACKS.length - 1 ? "Voir le podium →" : "Suivant →";
+      setStatus(trackCache[idx]?.uri ? "Prêt à lancer." : "Le titre sera cherché automatiquement sur Spotify au clic.");
+    }
+
+    function showOverlay(kind, nextIndex) {
+      $("play-screen").classList.add("hidden");
+      $("overlay-screen").classList.remove("hidden");
+
+      const sorted = [...game.teams].sort((a, b) => b.score - a.score);
+      $("ov-ranks").innerHTML = sorted.map((tm, i) => `
+        <div class="rank-row ${i === 0 ? "first" : ""}">
+          <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`} ${esc(tm.name)}</span>
+          <span style="color:var(--gold)">${tm.score} pt${tm.score > 1 ? "s" : ""}</span>
+        </div>
+      `).join("");
+
+      if (kind === "round") {
+        const nextDec = TRACKS[nextIndex].dec;
+        $("ov-title").textContent = `Fin des ${TRACKS[nextIndex - 1].dec} !`;
+        $("ov-sub").textContent = `Voici le classement avant de passer aux ${nextDec}.`;
+        $("ov-action").textContent = `Lancer les ${nextDec} →`;
+        $("ov-action").onclick = () => goToTrack(nextIndex, true);
+        $("ov-replay").onclick = () => goToTrack(game.index, true);
+      } else {
+        $("ov-title").textContent = "🎉 Podium final — Bonne année !";
+        $("ov-sub").textContent = "Les 50 titres sont terminés. Bravo aux vainqueurs !";
+        $("ov-action").textContent = "Recommencer une partie";
+        $("ov-action").onclick = () => {
+          game.index = 0;
+          game.teams.forEach(tm => tm.score = 0);
+          saveJSON(LS.game, game);
+          stopConfetti();
+          renderTeams();
+          goToTrack(0, true);
+        };
+        $("ov-replay").onclick = () => goToTrack(49, true);
+        launchConfetti();
+      }
+    }
+
+    // =========================================================================
+    // SCORES & SETTINGS
+    // =========================================================================
+    function renderTeams() {
+      $("team-list").innerHTML = game.teams.map((tm, i) => `
+        <div class="team-item">
+          <div class="team-top">
+            <span class="team-name">${esc(tm.name)}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="team-score">${tm.score}</span>
+              ${game.teams.length > 1 ? `<button class="btn-danger" style="padding:3px 7px;font-size:0.74rem;" data-del="${i}" title="Supprimer">✕</button>` : ""}
+            </div>
+          </div>
+          <div class="team-btns">
+            <button data-idx="${i}" data-d="1">+1</button>
+            <button data-idx="${i}" data-d="2">+2</button>
+            <button data-idx="${i}" data-d="3">+3</button>
+            <button data-idx="${i}" data-d="-1">-1</button>
+          </div>
+        </div>
+      `).join("");
+
+      $("team-list").querySelectorAll("button[data-d]").forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.idx);
+          const d = Number(btn.dataset.d);
+          game.teams[i].score = Math.max(0, game.teams[i].score + d);
+          saveJSON(LS.game, game);
+          renderTeams();
+        };
+      });
+      $("team-list").querySelectorAll("button[data-del]").forEach(btn => {
+        btn.onclick = () => {
+          game.teams.splice(Number(btn.dataset.del), 1);
+          saveJSON(LS.game, game);
+          renderTeams();
+        };
+      });
+    }
+
+    function syncSettingsUI() {
+      $("opt-mystery").value = String(game.mysterySec);
+      $("opt-endmode").value = game.endMode;
+      $("opt-after").value = String(game.afterSec);
+      $("opt-vol").value = String(game.volume);
+      $("vol-val").textContent = String(game.volume);
+      $("btn-discreet").textContent = `Mode TV anti-spoil : ${game.discreet ? "ON" : "OFF"}`;
+    }
+
+    // =========================================================================
+    // ORGANIZER MODAL (PRELOAD, OFFSETS, MANUAL URI)
+    // =========================================================================
+    function renderTrackList() {
+      const body = $("track-list-body");
+      let lastDec = "";
+      let html = "";
+      TRACKS.forEach((t, i) => {
+        if (t.dec !== lastDec) {
+          lastDec = t.dec;
+          html += `<div class="decade-sep">${esc(t.dec)}</div>`;
+        }
+        const c = trackCache[i];
+        const ov = overrides[i] || {};
+        const tag = c?.uri
+          ? `<div class="ok-tag">✓ ${esc(c.artist)} — ${esc(c.name)}</div>`
+          : `<div class="err-tag">Non préchargé</div>`;
+        html += `
+          <div class="track-row" data-row="${i}">
+            <div class="idx">${i + 1}</div>
+            <div>
+              <strong>${esc(t.artist)} — ${esc(t.title)}</strong>
+              ${tag}
+            </div>
+            <input type="text" data-uri="${i}" placeholder="Lien Spotify (optionnel)" value="${esc(ov.uri || "")}" />
+            <input type="number" data-sec="${i}" min="0" max="600" placeholder="0s" value="${Number(ov.startSec || 0)}" title="Seconde de départ" />
+            <div style="display:flex;gap:6px;">
+              <button class="btn-ghost" data-test="${i}" style="padding:6px 10px;font-size:0.8rem;">▶ Test</button>
+              <button class="btn-ghost" data-go="${i}" style="padding:6px 10px;font-size:0.8rem;">Aller</button>
+            </div>
+          </div>
+        `;
+      });
+      body.innerHTML = html;
+
+      body.querySelectorAll("input[data-uri]").forEach(inp => {
+        inp.onchange = async () => {
+          const idx = Number(inp.dataset.uri);
+          const val = inp.value.trim();
+          overrides[idx] = overrides[idx] || {};
+          if (!val) {
+            delete overrides[idx].uri;
+            delete trackCache[idx];
+          } else {
+            const parsed = parseSpotifyUri(val);
+            if (!parsed) { alert("Lien ou URI Spotify invalide."); inp.value = ""; return; }
+            overrides[idx].uri = parsed;
+            delete trackCache[idx];
+            await resolveTrack(idx).catch(() => {});
+          }
+          saveJSON(LS.overrides, overrides);
+          saveJSON(LS.cache, trackCache);
+          renderTrackList();
+        };
+      });
+
+      body.querySelectorAll("input[data-sec]").forEach(inp => {
+        inp.onchange = () => {
+          const idx = Number(inp.dataset.sec);
+          overrides[idx] = overrides[idx] || {};
+          overrides[idx].startSec = Math.max(0, Number(inp.value || 0));
+          saveJSON(LS.overrides, overrides);
+          if (idx === game.index) renderTrack();
+        };
+      });
+
+      body.querySelectorAll("button[data-test]").forEach(btn => {
+        btn.onclick = async () => {
+          const idx = Number(btn.dataset.test);
+          btn.disabled = true;
+          try {
+            const meta = await resolveTrack(idx);
+            if (!meta) throw new Error("Introuvable sur Spotify");
+            await playUri(meta.uri, Number(overrides[idx]?.startSec || 0) * 1000);
+            $("preload-status").textContent = `Lecture test : ${meta.artist} — ${meta.name}`;
+            renderTrackList();
+          } catch (e) {
+            $("preload-status").textContent = "Erreur test : " + e.message;
+          } finally {
+            btn.disabled = false;
+          }
+        };
+      });
+
+      body.querySelectorAll("button[data-go]").forEach(btn => {
+        btn.onclick = () => {
+          $("manage-modal").classList.add("hidden");
+          goToTrack(Number(btn.dataset.go), true);
+        };
+      });
+    }
+
+    async function preloadAll() {
+      const btn = $("btn-preload");
+      btn.disabled = true;
+      let ok = 0, ko = 0;
+      for (let i = 0; i < TRACKS.length; i++) {
+        $("preload-status").textContent = `Vérification ${i + 1} / ${TRACKS.length} : ${TRACKS[i].artist} — ${TRACKS[i].title}...`;
+        try {
+          const meta = await resolveTrack(i);
+          if (meta) ok++; else ko++;
+        } catch { ko++; }
+        await sleep(160);
+      }
+      $("preload-status").textContent = `Terminé : ${ok} trouvés, ${ko} à vérifier manuellement.`;
+      renderTrackList();
+      btn.disabled = false;
+    }
+
+    // =========================================================================
+    // CONFETTI
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = $("confetti");
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f5c85b", "#38d9a9", "#ff6b6b", "#74c0fc", "#ffffff"];
+      const parts = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 4,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        parts.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          if (p.y > canvas.height) { p.y = -12; p.x = Math.random() * canvas.width; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnim = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+    function stopConfetti() {
+      if (confettiAnim) { cancelAnimationFrame(confettiAnim); confettiAnim = null; }
+      $("confetti").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // BOOTSTRAP & EVENTS
+    // =========================================================================
+    async function boot() {
+      $("detected-uri").textContent = REDIRECT_URI;
+      $("btn-copy-uri").onclick = async () => {
+        try { await navigator.clipboard.writeText(REDIRECT_URI); $("btn-copy-uri").textContent = "Copié !"; setTimeout(() => $("btn-copy-uri").textContent = "Copier", 1600); } catch {}
+      };
+      if (window.location.protocol === "file:") {
+        $("file-warning").classList.remove("hidden");
+        $("btn-login").disabled = true;
+      }
+
+      $("btn-login").onclick = startLogin;
+      $("btn-logout").onclick = logout;
+      $("btn-play").onclick = startExtract;
+      $("btn-pause").onclick = handlePause;
+      $("btn-extra").onclick = playExtra5s;
+      $("btn-reveal").onclick = handleReveal;
+      $("btn-prev").onclick = () => goToTrack(game.index - 1, true);
+      $("btn-next").onclick = () => goToTrack(game.index + 1, false);
+
+      $("btn-discreet").onclick = () => {
+        game.discreet = !game.discreet;
+        saveJSON(LS.game, game);
+        syncSettingsUI();
+        renderTrack();
+      };
+      $("opt-mystery").onchange = e => {
+        game.mysterySec = Number(e.target.value);
+        saveJSON(LS.game, game);
+        if (phase === "idle") setRing(game.mysterySec, game.mysterySec, "mystery");
+      };
+      $("opt-endmode").onchange = e => { game.endMode = e.target.value; saveJSON(LS.game, game); };
+      $("opt-after").onchange = e => { game.afterSec = Number(e.target.value); saveJSON(LS.game, game); };
+      $("opt-vol").oninput = e => {
+        game.volume = Number(e.target.value);
+        $("vol-val").textContent = String(game.volume);
+        saveJSON(LS.game, game);
+        if (player) { try { player.setVolume(game.volume / 100); } catch {} }
+      };
+
+      $("btn-add-team").onclick = () => {
+        const name = $("new-team").value.trim();
+        if (!name) return;
+        game.teams.push({ name, score: 0 });
+        $("new-team").value = "";
+        saveJSON(LS.game, game);
+        renderTeams();
+      };
+      $("new-team").onkeydown = e => { if (e.key === "Enter") $("btn-add-team").click(); };
+
+      $("btn-reset-game").onclick = () => {
+        if (!confirm("Remettre les scores à 0 et repartir au titre #1 ?")) return;
+        game.index = 0;
+        game.teams.forEach(t => t.score = 0);
+        saveJSON(LS.game, game);
+        renderTeams();
+        goToTrack(0, true);
+      };
+
+      $("btn-manage").onclick = () => { renderTrackList(); $("manage-modal").classList.remove("hidden"); };
+      $("btn-close-modal").onclick = () => $("manage-modal").classList.add("hidden");
+      $("btn-preload").onclick = preloadAll;
+
+      $("btn-export-cfg").onclick = () => {
+        const blob = new Blob([JSON.stringify({ overrides, cache: trackCache }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "blind-test-reglages.json";
+        a.click();
+      };
+      $("btn-import-cfg").onclick = () => $("import-file").click();
+      $("import-file").onchange = async e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          if (data.overrides) { overrides = data.overrides; saveJSON(LS.overrides, overrides); }
+          if (data.cache) { trackCache = data.cache; saveJSON(LS.cache, trackCache); }
+          renderTrackList();
+          $("preload-status").textContent = "Réglages importés avec succès.";
+        } catch { $("preload-status").textContent = "Fichier JSON invalide."; }
+      };
+
+      window.addEventListener("keydown", e => {
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+        if ($("game-view").classList.contains("hidden") || !$("manage-modal").classList.contains("hidden")) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (phase === "mystery" || phase === "extra" || phase === "reveal") handlePause();
+          else startExtract();
+        } else if (e.key.toLowerCase() === "r") {
+          handleReveal();
+        } else if (e.key === "ArrowRight") {
+          goToTrack(game.index + 1, false);
+        } else if (e.key === "ArrowLeft") {
+          goToTrack(game.index - 1, true);
+        } else if (e.key === "+") {
+          playExtra5s();
+        }
+      });
+
+      // Handle OAuth callback
+      const params = new URLSearchParams(window.location.search);
+      const err = params.get("error");
+      const code = params.get("code");
+      if (err) {
+        showAuthError("Connexion Spotify annulée ou refusée (" + err + ").");
+        window.history.replaceState({}, document.title, REDIRECT_URI);
+        return;
+      }
+      if (code) {
+        try {
+          await exchangeCode(code, params.get("state"));
+          window.history.replaceState({}, document.title, REDIRECT_URI);
+          showGameView();
+          return;
+        } catch (e) {
+          showAuthError(e.message);
+          window.history.replaceState({}, document.title, REDIRECT_URI);
+          return;
+        }
+      }
+
+      const token = await ensureValidToken();
+      if (token) showGameView();
+      else showAuthView();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
