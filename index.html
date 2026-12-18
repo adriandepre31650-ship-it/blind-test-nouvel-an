@@ -1844,10 +1844,23 @@
       }
     }
 
-    async function goToTrack(newIdx, skipOverlay = false) {
-      playGen++;
+    async function goToTrack(newIdx, skipOverlay = false, autoPlay = false) {
+      const myGen = ++playGen;
       clearAllTimers();
-      await pausePlayback();
+      const willShowOverlay = !skipOverlay && (
+        (newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) ||
+        newIdx >= TRACKS.length
+      );
+      const shouldAutoPlay = autoPlay && !willShowOverlay && newIdx >= 0 && newIdx < TRACKS.length && (newIdx % 10 !== 0);
+
+      if (shouldAutoPlay) {
+        if (player?.activateElement) { try { player.activateElement(); } catch {} }
+        setVisualPlaying(false);
+        if (player) { try { await player.pause(); } catch {} }
+      } else {
+        await pausePlayback();
+      }
+      if (myGen !== playGen) return;
 
       if (!skipOverlay && newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) {
         showOverlay("round", newIdx);
@@ -1864,6 +1877,8 @@
       $("play-screen").classList.remove("hidden");
       stopConfetti();
       renderTrack();
+
+      if (shouldAutoPlay) startExtract();
     }
 
     function renderTrack() {
@@ -2219,7 +2234,7 @@
       $("btn-chorus").onclick = playChorus;
       $("btn-reveal").onclick = handleReveal;
       $("btn-prev").onclick = () => goToTrack(game.index - 1, true);
-      $("btn-next").onclick = () => goToTrack(game.index + 1, false);
+      $("btn-next").onclick = () => goToTrack(game.index + 1, false, true);
 
       // Live seek bar
       $("live-slider").addEventListener("input", e => {
@@ -2355,7 +2370,7 @@
           else startExtract();
         } else if (e.key.toLowerCase() === "r") handleReveal();
         else if (e.key.toLowerCase() === "c") playChorus();
-        else if (e.key === "ArrowRight") goToTrack(game.index + 1, false);
+        else if (e.key === "ArrowRight") goToTrack(game.index + 1, false, true);
         else if (e.key === "ArrowLeft") goToTrack(game.index - 1, true);
         else if (e.key === "+") playExtra5s();
       });
