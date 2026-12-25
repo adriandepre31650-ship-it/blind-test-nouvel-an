@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blind Test du Nouvel An — 80s à 2020s</title>
+  <title>Blind Test du Nouvel An — 70s à 2000</title>
   <style>
     :root {
       --bg: #070a14;
@@ -744,7 +744,7 @@
         <div class="brand-badge">🥂</div>
         <div>
           <h1>Blind Test du Nouvel An</h1>
-          <small>Années 80 à 2020 · 50 titres via Spotify</small>
+          <small>Années 70 à 2000 · 50 titres via Spotify</small>
         </div>
       </div>
       <div class="header-actions">
@@ -788,8 +788,8 @@
       <main class="card">
         <div id="play-screen">
           <div class="round-meta">
-            <span class="decade-badge" id="decade-badge">Manche 1 · Années 80</span>
-            <span style="color:var(--muted);font-weight:600;" id="counter-label">Titre 1 / 10 (Total 1 / 50)</span>
+            <span class="decade-badge" id="decade-badge">Manche unique · Années 70 à 2000</span>
+            <span style="color:var(--muted);font-weight:600;" id="counter-label">Titre 1 / 50</span>
           </div>
           <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
@@ -1025,7 +1025,7 @@
 
   <script>
     // =========================================================================
-    // CONFIG & 50 TITRES (temps couplet/refrain approximatifs, ajustables)
+    // CONFIG & 50 TITRES (1970–2000, manche unique mélangée, temps estimatifs)
     // =========================================================================
     const CLIENT_ID = "e0c48039e6c048efb7b7ff32f650ab91";
     const REDIRECT_URI = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
@@ -1039,65 +1039,60 @@
     const RING_CIRC = 2 * Math.PI * 82;
 
     const TRACKS = [
-      // Années 80
-      { dec: "Années 80", artist: "Michael Jackson", qArtist: "Michael Jackson", title: "Billie Jean", year: "1982/1983", genre: "Pop / Funk", startSec: 29, chorusSec: 94 },
-      { dec: "Années 80", artist: "Indochine", qArtist: "Indochine", title: "L'Aventurier", year: "1982", genre: "New wave / Rock FR", startSec: 32, chorusSec: 70 },
-      { dec: "Années 80", artist: "Toto", qArtist: "Toto", title: "Africa", year: "1982", genre: "Soft rock", startSec: 22, chorusSec: 79 },
-      { dec: "Années 80", artist: "Jean-Jacques Goldman", qArtist: "Jean-Jacques Goldman", title: "Quand la musique est bonne", year: "1982", genre: "Variété / Rock FR", startSec: 18, chorusSec: 50 },
-      { dec: "Années 80", artist: "Eurythmics", qArtist: "Eurythmics", title: "Sweet Dreams (Are Made of This)", year: "1983", genre: "Synth-pop", startSec: 18, chorusSec: 55 },
-      { dec: "Années 80", artist: "a-ha", qArtist: "a-ha", title: "Take On Me", year: "1985", genre: "Synth-pop", startSec: 53, chorusSec: 78 },
-      { dec: "Années 80", artist: "Renaud", qArtist: "Renaud", title: "Mistral gagnant", year: "1985", genre: "Chanson française", startSec: 17, chorusSec: 47 },
-      { dec: "Années 80", artist: "Bon Jovi", qArtist: "Bon Jovi", title: "Livin' on a Prayer", year: "1986", genre: "Hard rock", startSec: 44, chorusSec: 92 },
-      { dec: "Années 80", artist: "Images", qArtist: "Images", title: "Les Démons de minuit", year: "1986", genre: "Variété / Pop 80s FR", startSec: 24, chorusSec: 65 },
-      { dec: "Années 80", artist: "Whitney Houston", qArtist: "Whitney Houston", title: "I Wanna Dance with Somebody", year: "1987", genre: "Pop / Dance", startSec: 36, chorusSec: 78 },
-      // Années 90
-      { dec: "Années 90", artist: "Nirvana", qArtist: "Nirvana", title: "Smells Like Teen Spirit", year: "1991", genre: "Grunge / Rock", startSec: 25, chorusSec: 62 },
-      { dec: "Années 90", artist: "Mylène Farmer", qArtist: "Mylène Farmer", title: "Désenchantée", year: "1991", genre: "Pop / Variété FR", startSec: 34, chorusSec: 86 },
-      { dec: "Années 90", artist: "IAM", qArtist: "IAM", title: "Je danse le Mia", year: "1993/1994", genre: "Rap FR", startSec: 20, chorusSec: 60 },
-      { dec: "Années 90", artist: "Céline Dion", qArtist: "Céline Dion", title: "Pour que tu m'aimes encore", year: "1995", genre: "Variété FR", startSec: 16, chorusSec: 58 },
-      { dec: "Années 90", artist: "Coolio feat. L.V.", qArtist: "Coolio", title: "Gangsta's Paradise", year: "1995", genre: "Rap US", startSec: 21, chorusSec: 65 },
-      { dec: "Années 90", artist: "Oasis", qArtist: "Oasis", title: "Wonderwall", year: "1995", genre: "Britpop / Rock", startSec: 22, chorusSec: 66 },
-      { dec: "Années 90", artist: "Gala", qArtist: "Gala", title: "Freed from Desire", year: "1996", genre: "Eurodance", startSec: 20, chorusSec: 56 },
-      { dec: "Années 90", artist: "Spice Girls", qArtist: "Spice Girls", title: "Wannabe", year: "1996", genre: "Pop", startSec: 16, chorusSec: 40 },
-      { dec: "Années 90", artist: "Louise Attaque", qArtist: "Louise Attaque", title: "J't'emmène au vent", year: "1997", genre: "Folk-rock FR", startSec: 15, chorusSec: 40 },
-      { dec: "Années 90", artist: "Zebda", qArtist: "Zebda", title: "Tomber la chemise", year: "1998/1999", genre: "Rock / Ragga festif FR", startSec: 18, chorusSec: 55 },
-      // Années 2000
-      { dec: "Années 2000", artist: "Daft Punk", qArtist: "Daft Punk", title: "One More Time", year: "2000", genre: "House / French Touch", startSec: 42, chorusSec: 65 },
-      { dec: "Années 2000", artist: "Eminem", qArtist: "Eminem", title: "Lose Yourself", year: "2002", genre: "Rap US", startSec: 52, chorusSec: 105 },
-      { dec: "Années 2000", artist: "Calogero", qArtist: "Calogero", title: "En apesanteur", year: "2002", genre: "Variété / Pop FR", startSec: 16, chorusSec: 48 },
-      { dec: "Années 2000", artist: "Kyo", qArtist: "Kyo", title: "Dernière danse", year: "2002/2003", genre: "Pop-rock FR", startSec: 22, chorusSec: 58 },
-      { dec: "Années 2000", artist: "Beyoncé feat. Jay-Z", qArtist: "Beyoncé", title: "Crazy in Love", year: "2003", genre: "R&B / Pop", startSec: 35, chorusSec: 56 },
-      { dec: "Années 2000", artist: "Daddy Yankee", qArtist: "Daddy Yankee", title: "Gasolina", year: "2004", genre: "Reggaeton", startSec: 16, chorusSec: 40 },
-      { dec: "Années 2000", artist: "Diam's", qArtist: "Diam's", title: "La Boulette", year: "2006", genre: "Rap FR", startSec: 15, chorusSec: 48 },
-      { dec: "Années 2000", artist: "Amy Winehouse", qArtist: "Amy Winehouse", title: "Rehab", year: "2006", genre: "Soul / R&B", startSec: 10, chorusSec: 36 },
-      { dec: "Années 2000", artist: "Christophe Maé", qArtist: "Christophe Maé", title: "On s'attache", year: "2007", genre: "Pop / Chanson FR", startSec: 18, chorusSec: 52 },
-      { dec: "Années 2000", artist: "Black Eyed Peas", qArtist: "Black Eyed Peas", title: "I Gotta Feeling", year: "2009", genre: "Électro-pop", startSec: 28, chorusSec: 60 },
-      // Années 2010
-      { dec: "Années 2010", artist: "Adele", qArtist: "Adele", title: "Rolling in the Deep", year: "2010", genre: "Soul / Pop", startSec: 12, chorusSec: 60 },
-      { dec: "Années 2010", artist: "Gotye feat. Kimbra", qArtist: "Gotye", title: "Somebody That I Used to Know", year: "2011", genre: "Indie pop", startSec: 19, chorusSec: 94 },
-      { dec: "Années 2010", artist: "Stromae", qArtist: "Stromae", title: "Papaoutai", year: "2013", genre: "Électro-pop FR", startSec: 20, chorusSec: 52 },
-      { dec: "Années 2010", artist: "Avicii", qArtist: "Avicii", title: "Wake Me Up", year: "2013", genre: "Électro / Folk-EDM", startSec: 16, chorusSec: 48 },
-      { dec: "Années 2010", artist: "Gims", qArtist: "Gims", title: "Bella", year: "2013", genre: "Pop urbaine / Latin pop FR", altQuery: "Bella Maître Gims", startSec: 18, chorusSec: 55 },
-      { dec: "Années 2010", artist: "Kendji Girac", qArtist: "Kendji Girac", title: "Color Gitano", year: "2014", genre: "Pop gipsy FR", startSec: 15, chorusSec: 46 },
-      { dec: "Années 2010", artist: "Mark Ronson feat. Bruno Mars", qArtist: "Mark Ronson", title: "Uptown Funk", year: "2014", genre: "Funk / Pop", startSec: 17, chorusSec: 62 },
-      { dec: "Années 2010", artist: "Orelsan", qArtist: "Orelsan", title: "Basique", year: "2017", genre: "Rap FR", startSec: 14, chorusSec: 45 },
-      { dec: "Années 2010", artist: "Imagine Dragons", qArtist: "Imagine Dragons", title: "Believer", year: "2017", genre: "Pop-rock", startSec: 15, chorusSec: 46 },
-      { dec: "Années 2010", artist: "Clara Luciani", qArtist: "Clara Luciani", title: "La Grenade", year: "2018", genre: "Pop-rock FR", startSec: 18, chorusSec: 50 },
-      // Années 2020
-      { dec: "Années 2020", artist: "The Weeknd", qArtist: "The Weeknd", title: "Save Your Tears", year: "2020", genre: "Synth-pop", startSec: 14, chorusSec: 48 },
-      { dec: "Années 2020", artist: "Grand Corps Malade & Camille Lellouche", qArtist: "Grand Corps Malade", title: "Mais je t'aime", year: "2020", genre: "Slam / Chanson FR", startSec: 16, chorusSec: 56 },
-      { dec: "Années 2020", artist: "13 Organisé", qArtist: "13 Organisé", title: "Bande organisée", year: "2020", genre: "Rap FR", altQuery: "Bande organisée Jul SCH", startSec: 55, chorusSec: 55, note: "Vérifie le minutage du refrain avec 📍 pour éviter les couplets un peu crus." },
-      { dec: "Années 2020", artist: "Kungs", qArtist: "Kungs", title: "Never Going Home", year: "2021", genre: "Électro / House FR", startSec: 16, chorusSec: 46 },
-      { dec: "Années 2020", artist: "Harry Styles", qArtist: "Harry Styles", title: "As It Was", year: "2022", genre: "Pop", startSec: 15, chorusSec: 45 },
-      { dec: "Années 2020", artist: "Miley Cyrus", qArtist: "Miley Cyrus", title: "Flowers", year: "2023", genre: "Pop / Disco-pop", startSec: 12, chorusSec: 40 },
-      { dec: "Années 2020", artist: "Zaho de Sagazan", qArtist: "Zaho de Sagazan", title: "La Symphonie des éclairs", year: "2023", genre: "Chanson / Électro FR", startSec: 18, chorusSec: 60 },
-      { dec: "Années 2020", artist: "Pierre Garnier", qArtist: "Pierre Garnier", title: "Ceux qu'on était", year: "2024", genre: "Pop / Variété FR", startSec: 14, chorusSec: 46 },
-      { dec: "Années 2020", artist: "Benson Boone", qArtist: "Benson Boone", title: "Beautiful Things", year: "2024", genre: "Pop-rock", startSec: 16, chorusSec: 58 },
-      { dec: "Années 2020", artist: "Bad Bunny", qArtist: "Bad Bunny", title: "DtMF", year: "2025", genre: "Musique latine / Reggaeton", startSec: 20, chorusSec: 58, note: "Plus difficile pour les plus âgés, parfait pour départager." }
+      { dec: "Années 70 à 2000", artist: "Earth, Wind & Fire", qArtist: "Earth, Wind & Fire", title: "September", year: "1978", genre: "Funk / Disco", startSec: 19, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Jean-Jacques Goldman", qArtist: "Jean-Jacques Goldman", title: "Envole-moi", year: "1984", genre: "Variété / Rock FR", startSec: 24, chorusSec: 56 },
+      { dec: "Années 70 à 2000", artist: "Spice Girls", qArtist: "Spice Girls", title: "Wannabe", year: "1996", genre: "Pop", startSec: 16, chorusSec: 40 },
+      { dec: "Années 70 à 2000", artist: "Claude François", qArtist: "Claude François", title: "Alexandrie Alexandra", year: "1978", genre: "Disco / Variété FR", startSec: 24, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Michael Jackson", qArtist: "Michael Jackson", title: "Beat It", year: "1982/1983", genre: "Pop-rock / Funk", altQuery: "Beat It Michael Jackson", startSec: 36, chorusSec: 76 },
+      { dec: "Années 70 à 2000", artist: "Louise Attaque", qArtist: "Louise Attaque", title: "J't'emmène au vent", year: "1997", genre: "Folk-rock FR", startSec: 15, chorusSec: 40 },
+      { dec: "Années 70 à 2000", artist: "ABBA", qArtist: "ABBA", title: "Dancing Queen", year: "1976", genre: "Disco / Pop", startSec: 27, chorusSec: 38 },
+      { dec: "Années 70 à 2000", artist: "Niagara", qArtist: "Niagara", title: "L'Amour à la plage", year: "1986", genre: "Pop-rock FR", startSec: 20, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Haddaway", qArtist: "Haddaway", title: "What Is Love", year: "1993", genre: "Eurodance", altQuery: "What Is Love Haddaway", startSec: 22, chorusSec: 46 },
+      { dec: "Années 70 à 2000", artist: "Joe Dassin", qArtist: "Joe Dassin", title: "L'Été indien", year: "1975", genre: "Chanson française", startSec: 18, chorusSec: 65 },
+      { dec: "Années 70 à 2000", artist: "Cyndi Lauper", qArtist: "Cyndi Lauper", title: "Girls Just Want to Have Fun", year: "1983", genre: "Pop", startSec: 20, chorusSec: 52 },
+      { dec: "Années 70 à 2000", artist: "Manau", qArtist: "Manau", title: "La Tribu de Dana", year: "1998", genre: "Rap celtique FR", altQuery: "La tribu de Dana Manau", startSec: 24, chorusSec: 56 },
+      { dec: "Années 70 à 2000", artist: "Bee Gees", qArtist: "Bee Gees", title: "Stayin' Alive", year: "1977", genre: "Disco", startSec: 23, chorusSec: 46 },
+      { dec: "Années 70 à 2000", artist: "Desireless", qArtist: "Desireless", title: "Voyage, voyage", year: "1986", genre: "Synth-pop FR", startSec: 22, chorusSec: 54 },
+      { dec: "Années 70 à 2000", artist: "Ricky Martin", qArtist: "Ricky Martin", title: "Livin' la Vida Loca", year: "1999", genre: "Pop latine", startSec: 18, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Dalida", qArtist: "Dalida", title: "Laissez-moi danser", year: "1979", genre: "Disco / Variété FR", altQuery: "Laissez-moi danser Monday Tuesday Dalida", startSec: 20, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Wham!", qArtist: "Wham!", title: "Wake Me Up Before You Go-Go", year: "1984", genre: "Pop", startSec: 22, chorusSec: 52 },
+      { dec: "Années 70 à 2000", artist: "Khaled", qArtist: "Khaled", title: "Aïcha", year: "1996", genre: "Raï / Pop FR", startSec: 20, chorusSec: 52 },
+      { dec: "Années 70 à 2000", artist: "Village People", qArtist: "Village People", title: "Y.M.C.A.", year: "1978", genre: "Disco", altQuery: "YMCA Village People", startSec: 22, chorusSec: 54 },
+      { dec: "Années 70 à 2000", artist: "France Gall", qArtist: "France Gall", title: "Ella, elle l'a", year: "1987", genre: "Pop / Variété FR", startSec: 22, chorusSec: 54 },
+      { dec: "Années 70 à 2000", artist: "Oasis", qArtist: "Oasis", title: "Wonderwall", year: "1995", genre: "Britpop / Rock", startSec: 22, chorusSec: 66 },
+      { dec: "Années 70 à 2000", artist: "Michel Delpech", qArtist: "Michel Delpech", title: "Pour un flirt", year: "1971", genre: "Chanson française", startSec: 12, chorusSec: 30 },
+      { dec: "Années 70 à 2000", artist: "Survivor", qArtist: "Survivor", title: "Eye of the Tiger", year: "1982", genre: "Rock", startSec: 32, chorusSec: 65 },
+      { dec: "Années 70 à 2000", artist: "Céline Dion", qArtist: "Céline Dion", title: "Pour que tu m'aimes encore", year: "1995", genre: "Variété FR", startSec: 16, chorusSec: 58 },
+      { dec: "Années 70 à 2000", artist: "Boney M.", qArtist: "Boney M.", title: "Daddy Cool", year: "1976", genre: "Disco", startSec: 26, chorusSec: 35 },
+      { dec: "Années 70 à 2000", artist: "Gilbert Montagné", qArtist: "Gilbert Montagné", title: "Les Sunlights des tropiques", year: "1984", genre: "Variété / Pop 80s FR", altQuery: "Les sunlights des tropiques Gilbert Montagné", startSec: 20, chorusSec: 45 },
+      { dec: "Années 70 à 2000", artist: "Britney Spears", qArtist: "Britney Spears", title: "...Baby One More Time", year: "1998", genre: "Pop", altQuery: "Baby One More Time Britney Spears", startSec: 18, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Téléphone", qArtist: "Téléphone", title: "La Bombe humaine", year: "1979", genre: "Rock FR", startSec: 24, chorusSec: 56 },
+      { dec: "Années 70 à 2000", artist: "Madonna", qArtist: "Madonna", title: "Like a Virgin", year: "1984", genre: "Pop", startSec: 20, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "MC Solaar", qArtist: "MC Solaar", title: "Caroline", year: "1992", genre: "Rap FR", startSec: 20, chorusSec: 50 },
+      { dec: "Années 70 à 2000", artist: "Elton John", qArtist: "Elton John", title: "Rocket Man", year: "1972", genre: "Pop / Soft rock", altQuery: "Rocket Man Elton John", startSec: 20, chorusSec: 65 },
+      { dec: "Années 70 à 2000", artist: "Les Rita Mitsouko", qArtist: "Les Rita Mitsouko", title: "Marcia Baïla", year: "1984/1985", genre: "Rock / Pop FR", startSec: 24, chorusSec: 54 },
+      { dec: "Années 70 à 2000", artist: "Lou Bega", qArtist: "Lou Bega", title: "Mambo No. 5", year: "1999", genre: "Pop / Mambo", altQuery: "Mambo No 5 Lou Bega", startSec: 18, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Daniel Balavoine", qArtist: "Daniel Balavoine", title: "Le Chanteur", year: "1978", genre: "Variété / Pop-rock FR", startSec: 18, chorusSec: 52 },
+      { dec: "Années 70 à 2000", artist: "Tears for Fears", qArtist: "Tears for Fears", title: "Everybody Wants to Rule the World", year: "1985", genre: "Synth-pop / New wave", startSec: 22, chorusSec: 55 },
+      { dec: "Années 70 à 2000", artist: "Larusso", qArtist: "Larusso", title: "Tu m'oublieras", year: "1998", genre: "Pop / R&B FR", altQuery: "Tu m'oublieras Larusso", startSec: 20, chorusSec: 50 },
+      { dec: "Années 70 à 2000", artist: "John Travolta & Olivia Newton-John", qArtist: "John Travolta", title: "You're the One That I Want", year: "1978", genre: "Pop / Comédie musicale", startSec: 14, chorusSec: 38 },
+      { dec: "Années 70 à 2000", artist: "Mylène Farmer", qArtist: "Mylène Farmer", title: "Sans contrefaçon", year: "1987", genre: "Pop / Variété FR", startSec: 24, chorusSec: 58 },
+      { dec: "Années 70 à 2000", artist: "Backstreet Boys", qArtist: "Backstreet Boys", title: "I Want It That Way", year: "1999", genre: "Pop", startSec: 14, chorusSec: 44 },
+      { dec: "Années 70 à 2000", artist: "Chic", qArtist: "Chic", title: "Le Freak", year: "1978", genre: "Disco / Funk", altQuery: "Le Freak CHIC", startSec: 16, chorusSec: 44 },
+      { dec: "Années 70 à 2000", artist: "Début de Soirée", qArtist: "Début de Soirée", title: "Nuit de folie", year: "1988", genre: "Pop / Variété 80s FR", startSec: 28, chorusSec: 60 },
+      { dec: "Années 70 à 2000", artist: "Alain Souchon", qArtist: "Alain Souchon", title: "Foule sentimentale", year: "1993", genre: "Chanson française", startSec: 20, chorusSec: 54 },
+      { dec: "Années 70 à 2000", artist: "Patrick Hernandez", qArtist: "Patrick Hernandez", title: "Born to Be Alive", year: "1978/1979", genre: "Disco", startSec: 34, chorusSec: 64 },
+      { dec: "Années 70 à 2000", artist: "Whitney Houston", qArtist: "Whitney Houston", title: "I Wanna Dance with Somebody", year: "1987", genre: "Pop / Dance", startSec: 36, chorusSec: 78 },
+      { dec: "Années 70 à 2000", artist: "Corona", qArtist: "Corona", title: "The Rhythm of the Night", year: "1993", genre: "Eurodance", altQuery: "The Rhythm of the Night Corona", startSec: 20, chorusSec: 50 },
+      { dec: "Années 70 à 2000", artist: "Michel Sardou", qArtist: "Michel Sardou", title: "Les Lacs du Connemara", year: "1981", genre: "Variété FR", startSec: 48, chorusSec: 100 },
+      { dec: "Années 70 à 2000", artist: "Kool & The Gang", qArtist: "Kool & The Gang", title: "Celebration", year: "1980", genre: "Disco / Funk", startSec: 18, chorusSec: 48 },
+      { dec: "Années 70 à 2000", artist: "Gloria Gaynor", qArtist: "Gloria Gaynor", title: "I Will Survive", year: "1978", genre: "Disco", startSec: 26, chorusSec: 62 },
+      { dec: "Années 70 à 2000", artist: "Johnny Hallyday", qArtist: "Johnny Hallyday", title: "Allumer le feu", year: "1998", genre: "Rock FR", startSec: 26, chorusSec: 58 },
+      { dec: "Années 70 à 2000", artist: "Queen", qArtist: "Queen", title: "Don't Stop Me Now", year: "1978/1979", genre: "Rock", startSec: 12, chorusSec: 36 }
     ];
 
     // =========================================================================
-    // STATE (garde la compatibilité avec le localStorage déjà connecté)
+    // STATE (garde la session Spotify et les réglages existants)
     // =========================================================================
     const LS = {
       token: "bt2026_access_token",
@@ -1105,8 +1100,8 @@
       expires: "bt2026_expires_at",
       verifier: "bt2026_pkce_verifier",
       oauthState: "bt2026_oauth_state",
-      cache: "bt2026_track_cache",
-      overrides: "bt2026_track_overrides",
+      cache: "bt2026_track_cache_70_2000",
+      overrides: "bt2026_track_overrides_70_2000",
       game: "bt2026_game_state"
     };
 
@@ -1946,11 +1941,8 @@
     async function goToTrack(newIdx, skipOverlay = false, autoPlay = false) {
       const myGen = ++playGen;
       clearAllTimers();
-      const willShowOverlay = !skipOverlay && (
-        (newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) ||
-        newIdx >= TRACKS.length
-      );
-      const shouldAutoPlay = autoPlay && !willShowOverlay && newIdx >= 0 && newIdx < TRACKS.length && (newIdx % 10 !== 0);
+      const willShowOverlay = !skipOverlay && newIdx >= TRACKS.length;
+      const shouldAutoPlay = autoPlay && !willShowOverlay && newIdx > 0 && newIdx < TRACKS.length;
 
       if (shouldAutoPlay) {
         if (player?.activateElement) { try { player.activateElement(); } catch {} }
@@ -1961,10 +1953,6 @@
       }
       if (myGen !== playGen) return;
 
-      if (!skipOverlay && newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) {
-        showOverlay("round", newIdx);
-        return;
-      }
       if (!skipOverlay && newIdx >= TRACKS.length) {
         showOverlay("final", TRACKS.length);
         return;
@@ -1983,8 +1971,6 @@
     function renderTrack() {
       const idx = game.index;
       const t = TRACKS[idx];
-      const round = Math.floor(idx / 10) + 1;
-      const inRound = (idx % 10) + 1;
 
       revealed = false;
       mysteryStarted = false;
@@ -1992,15 +1978,15 @@
       currentTrackMeta = trackCache[idx] || null;
       applyCover("");
 
-      $("decade-badge").textContent = `Manche ${round} · ${t.dec}`;
-      $("counter-label").textContent = `Titre ${inRound} / 10 (Total ${idx + 1} / ${TRACKS.length})`;
+      $("decade-badge").textContent = `Manche unique · ${t.dec}`;
+      $("counter-label").textContent = `Titre ${idx + 1} / ${TRACKS.length}`;
       $("progress-fill").style.width = `${((idx + 1) / TRACKS.length) * 100}%`;
 
       $("mystery-box").classList.remove("hidden");
       $("reveal-box").classList.add("hidden");
       $("live-bar").classList.add("hidden");
       $("mystery-title").textContent = game.discreet
-        ? `Titre mystère #${inRound}`
+        ? `Titre mystère #${idx + 1}`
         : `[Aperçu] ${t.artist} — ${t.title}`;
       $("mystery-sub").textContent = game.discreet
         ? "Clique sur « Lancer l'extrait » pour démarrer le chrono"
