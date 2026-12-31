@@ -1107,7 +1107,7 @@
     ];
 
     // =========================================================================
-    // STATE (garde la compatibilité avec le localStorage déjà connecté)
+    // STATE (garde la connexion, les équipes et les overrides existants)
     // =========================================================================
     const LS = {
       token: "bt2026_access_token",
@@ -1115,7 +1115,7 @@
       expires: "bt2026_expires_at",
       verifier: "bt2026_pkce_verifier",
       oauthState: "bt2026_oauth_state",
-      cache: "bt2026_track_cache_v3",
+      cache: "bt2026_track_cache_v4",
       overrides: "bt2026_track_overrides_v3",
       game: "bt2026_game_state"
     };
@@ -1183,6 +1183,9 @@
       return String(s || "")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function hasTerm(text, term) {
+      return new RegExp("\\b" + term + "\\b").test(text);
     }
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
@@ -1467,16 +1470,57 @@
       const tNorm = norm(track.title);
       const aNorm = norm(track.qArtist);
       const nameN = norm(item.name);
+      const albumN = norm(item.album?.name || "");
       const artistsN = (item.artists || []).map(a => norm(a.name));
       let score = 0;
+
       if (nameN === tNorm) score += 50;
       else if (nameN.includes(tNorm) || tNorm.includes(nameN.split(" ")[0])) score += 20;
+
       if (artistsN.some(a => a === aNorm)) score += 50;
       else if (artistsN.some(a => a.includes(aNorm) || aNorm.includes(a))) score += 25;
-      const badWords = ["karaoke", "tribute", "cover", "live", "instrumental", "acoustic", "acoustique", "sped up", "slowed", "remix", "piano version", "lullaby"];
-      for (const w of badWords) {
-        if (nameN.includes(w) && !tNorm.includes(w)) score -= 35;
+
+      // Pénalité forte sur les versions et albums live (titre + album)
+      const liveTerms = [
+        "live", "concert", "concerts", "en public", "unplugged", "session", "sessions",
+        "showcase", "en direct", "tour", "tournee", "festival", "olympia", "zenith",
+        "bercy", "accor arena", "bataclan", "stade de france", "parc des princes",
+        "velodrome", "francofolies", "vieilles charrues", "solidays", "paleo",
+        "wembley", "coachella", "glastonbury", "madison square garden",
+        "tiny desk", "taratata", "bbc radio", "planete rap", "colors show",
+        "alive 1997", "alive 2007"
+      ];
+      let livePenaltyApplied = false;
+      for (const w of liveTerms) {
+        if (hasTerm(tNorm, w)) continue;
+        if (hasTerm(nameN, w)) {
+          score -= 60;
+          livePenaltyApplied = true;
+          break;
+        }
       }
+      for (const w of liveTerms) {
+        if (hasTerm(tNorm, w)) continue;
+        if (hasTerm(albumN, w)) {
+          score -= livePenaltyApplied ? 25 : 60;
+          break;
+        }
+      }
+
+      // Pénalité sur les autres versions non-studio (karaoké, reprise, acoustique, etc.)
+      const badWords = [
+        "karaoke", "tribute", "cover", "instrumental", "acoustic", "acoustique",
+        "sped up", "slowed", "remix", "piano version", "lullaby", "a cappella",
+        "acapella", "orchestral", "symphonique", "reprise", "parodie", "8d",
+        "nightcore", "lo fi", "lofi", "demo", "rehearsal"
+      ];
+      for (const w of badWords) {
+        if (hasTerm(tNorm, w)) continue;
+        if (hasTerm(nameN, w) || hasTerm(albumN, w)) {
+          score -= 35;
+        }
+      }
+
       score += (item.popularity || 0) * 0.1;
       return score;
     }
@@ -1527,7 +1571,7 @@
       ];
       let best = null, bestScore = -999;
       for (const q of queries) {
-        const res = await apiFetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=5`);
+        const res = await apiFetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&limit=10`);
         if (!res.ok) continue;
         const items = (await res.json())?.tracks?.items || [];
         for (const item of items) {
