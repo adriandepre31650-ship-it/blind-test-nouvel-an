@@ -744,14 +744,14 @@
         <div class="brand-badge">🥂</div>
         <div>
           <h1>Blind Test du Nouvel An</h1>
-          <small>Années 80 à 2010 + Rap français · 50 titres via Spotify</small>
+          <small>Années 80 à 2010 + Rap français · 60 titres via Spotify</small>
         </div>
       </div>
       <div class="header-actions">
         <span class="pill" id="sdk-pill"><span class="dot" id="sdk-dot"></span><span id="sdk-text">Non connecté</span></span>
         <button class="btn-ghost" id="btn-fullscreen" title="Plein écran (touche F)">⛶ Plein écran</button>
         <button class="btn-ghost hidden" id="btn-settings">⚙ Réglages</button>
-        <button class="btn-ghost hidden" id="btn-manage">Préparer les 50 titres</button>
+        <button class="btn-ghost hidden" id="btn-manage">Préparer les 60 titres</button>
         <button class="btn-danger hidden" id="btn-logout">Déconnexion</button>
       </div>
     </header>
@@ -759,7 +759,7 @@
     <!-- AUTH VIEW -->
     <section class="card auth-box" id="auth-view">
       <h2>Prêt pour le réveillon ?</h2>
-      <p>Connecte un compte <strong>Spotify Premium</strong> pour lancer les 50 morceaux (couplet, milieu ou refrain) avec chrono mystère, écoute bonus au refrain et score en direct.</p>
+      <p>Connecte un compte <strong>Spotify Premium</strong> pour lancer les 60 morceaux (couplet, milieu ou refrain) avec chrono mystère, écoute bonus au refrain et score en direct.</p>
 
       <div class="uri-box">
         <strong>Redirect URI détectée (déjà configurée dans Spotify) :</strong>
@@ -789,7 +789,7 @@
         <div id="play-screen">
           <div class="round-meta">
             <span class="decade-badge" id="decade-badge">Manche 1 · Années 80</span>
-            <span style="color:var(--muted);font-weight:600;" id="counter-label">Titre 1 / 10 (Total 1 / 50)</span>
+            <span style="color:var(--muted);font-weight:600;" id="counter-label">Titre 1 / 10 (Total 1 / 60)</span>
           </div>
           <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
@@ -984,11 +984,11 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <h2 style="font-size:1.15rem;">Préparer &amp; caler les 50 titres</h2>
+          <h2 style="font-size:1.15rem;">Préparer &amp; caler les 60 titres</h2>
           <small style="color:var(--muted);" id="preload-status">Les temps pré-remplis (Début / Refrain) sont des estimations : clique sur ▶ pour caler précisément avec les boutons 📍.</small>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button class="btn-primary" id="btn-preload">Précharger les 50</button>
+          <button class="btn-primary" id="btn-preload">Précharger les 60</button>
           <button class="btn-ghost" id="btn-export-cfg">Exporter JSON</button>
           <button class="btn-ghost" id="btn-import-cfg">Importer</button>
           <input type="file" id="import-file" accept=".json" class="hidden" />
@@ -1025,7 +1025,7 @@
 
   <script>
     // =========================================================================
-    // CONFIG & 50 TITRES (temps couplet/refrain approximatifs, ajustables)
+    // CONFIG & 60 TITRES (temps couplet/refrain approximatifs, ajustables)
     // =========================================================================
     const CLIENT_ID = "e0c48039e6c048efb7b7ff32f650ab91";
     const REDIRECT_URI = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
@@ -1039,7 +1039,7 @@
     const RING_CIRC = 2 * Math.PI * 82;
 
     const TRACKS = [
-      // Années 80
+      // Années 80 (10)
       { dec: "Années 80", artist: "Queen", qArtist: "Queen", title: "Another One Bites the Dust", year: "1980", genre: "Rock / Funk", startSec: 17, chorusSec: 34 },
       { dec: "Années 80", artist: "Phil Collins", qArtist: "Phil Collins", title: "In the Air Tonight", year: "1981", genre: "Pop rock", startSec: 46, chorusSec: 74 },
       { dec: "Années 80", artist: "Depeche Mode", qArtist: "Depeche Mode", title: "Just Can't Get Enough", year: "1981", genre: "Synth-pop", startSec: 22, chorusSec: 47 },
@@ -1050,7 +1050,7 @@
       { dec: "Années 80", artist: "Europe", qArtist: "Europe", title: "The Final Countdown", year: "1986", genre: "Hard rock", startSec: 54, chorusSec: 92 },
       { dec: "Années 80", artist: "Rick Astley", qArtist: "Rick Astley", title: "Never Gonna Give You Up", year: "1987", genre: "Pop / Dance-pop", startSec: 19, chorusSec: 43 },
       { dec: "Années 80", artist: "Madonna", qArtist: "Madonna", title: "Like a Prayer", year: "1989", genre: "Pop / Gospel-pop", startSec: 38, chorusSec: 66 },
-      // Années 90
+      // Années 90 (10)
       { dec: "Années 90", artist: "Stephan Eicher", qArtist: "Stephan Eicher", title: "Déjeuner en paix", year: "1991", genre: "Pop rock FR", startSec: 20, chorusSec: 56 },
       { dec: "Années 90", artist: "Snap!", qArtist: "Snap!", title: "Rhythm Is a Dancer", year: "1992", genre: "Eurodance", altQuery: "Rhythm Is a Dancer Snap", startSec: 24, chorusSec: 55 },
       { dec: "Années 90", artist: "The Cranberries", qArtist: "The Cranberries", title: "Zombie", year: "1994", genre: "Rock alternatif", startSec: 47, chorusSec: 82 },
@@ -1061,7 +1061,7 @@
       { dec: "Années 90", artist: "Aqua", qArtist: "Aqua", title: "Barbie Girl", year: "1997", genre: "Eurodance / Pop", startSec: 15, chorusSec: 36 },
       { dec: "Années 90", artist: "Tryo", qArtist: "Tryo", title: "L'Hymne de nos campagnes", year: "1998", genre: "Reggae / Chanson FR", startSec: 18, chorusSec: 48 },
       { dec: "Années 90", artist: "Eiffel 65", qArtist: "Eiffel 65", title: "Blue (Da Ba Dee)", year: "1998/1999", genre: "Eurodance", startSec: 16, chorusSec: 34 },
-      // Années 2000
+      // Années 2000 (10)
       { dec: "Années 2000", artist: "Magic System", qArtist: "Magic System", title: "1er Gaou", year: "2000/2002", genre: "Zouglou / Festif", altQuery: "Premier Gaou Magic System", startSec: 20, chorusSec: 48 },
       { dec: "Années 2000", artist: "Indochine", qArtist: "Indochine", title: "J'ai demandé à la lune", year: "2002", genre: "Pop rock FR", startSec: 18, chorusSec: 48 },
       { dec: "Années 2000", artist: "OutKast", qArtist: "OutKast", title: "Hey Ya!", year: "2003", genre: "Hip-hop / Pop / Funk", startSec: 14, chorusSec: 44 },
@@ -1072,7 +1072,7 @@
       { dec: "Années 2000", artist: "Shakira feat. Wyclef Jean", qArtist: "Shakira", title: "Hips Don't Lie", year: "2006", genre: "Pop latine", startSec: 18, chorusSec: 48 },
       { dec: "Années 2000", artist: "Rihanna feat. Jay-Z", qArtist: "Rihanna", title: "Umbrella", year: "2007", genre: "R&B / Pop", startSec: 26, chorusSec: 58 },
       { dec: "Années 2000", artist: "Lady Gaga", qArtist: "Lady Gaga", title: "Poker Face", year: "2008", genre: "Électro-pop", startSec: 22, chorusSec: 50 },
-      // Années 2010
+      // Années 2010 (10)
       { dec: "Années 2010", artist: "Mika", qArtist: "MIKA", title: "Elle me dit", year: "2011", genre: "Pop FR", startSec: 16, chorusSec: 42 },
       { dec: "Années 2010", artist: "PSY", qArtist: "PSY", title: "Gangnam Style", year: "2012", genre: "K-pop / Électro", startSec: 16, chorusSec: 58 },
       { dec: "Années 2010", artist: "Pharrell Williams", qArtist: "Pharrell Williams", title: "Happy", year: "2013", genre: "Pop / Soul", startSec: 12, chorusSec: 36 },
@@ -1083,17 +1083,27 @@
       { dec: "Années 2010", artist: "Luis Fonsi feat. Daddy Yankee", qArtist: "Luis Fonsi", title: "Despacito", year: "2017", genre: "Reggaeton / Pop latine", startSec: 24, chorusSec: 60 },
       { dec: "Années 2010", artist: "Aya Nakamura", qArtist: "Aya Nakamura", title: "Djadja", year: "2018", genre: "Pop urbaine / Afropop FR", startSec: 15, chorusSec: 38 },
       { dec: "Années 2010", artist: "Angèle", qArtist: "Angèle", title: "Balance ton quoi", year: "2018", genre: "Pop FR", startSec: 16, chorusSec: 46 },
-      // Rap français (90s à 2020)
+      // Rap français — 90s à 2020s (20)
+      { dec: "Rap français", artist: "MC Solaar", qArtist: "MC Solaar", title: "Bouge de là", year: "1991", genre: "Rap FR", startSec: 15, chorusSec: 46 },
       { dec: "Rap français", artist: "IAM", qArtist: "IAM", title: "Petit frère", year: "1997", genre: "Rap FR", startSec: 28, chorusSec: 62 },
       { dec: "Rap français", artist: "Suprême NTM", qArtist: "Suprême NTM", title: "Laisse pas traîner ton fils", year: "1998", genre: "Rap FR", altQuery: "Laisse pas traîner ton fils NTM", startSec: 22, chorusSec: 58 },
+      { dec: "Rap français", artist: "Manau", qArtist: "Manau", title: "La Tribu de Dana", year: "1998", genre: "Rap celtique FR", startSec: 22, chorusSec: 52 },
       { dec: "Rap français", artist: "113", qArtist: "113", title: "Tonton du Bled", year: "1999/2000", genre: "Rap FR", altQuery: "Tonton du bled 113", startSec: 20, chorusSec: 52 },
+      { dec: "Rap français", artist: "Rohff", qArtist: "Rohff", title: "Qui est l'exemple ?", year: "2002", genre: "Rap FR", altQuery: "Qui est l'exemple Rohff", startSec: 20, chorusSec: 52 },
       { dec: "Rap français", artist: "Sniper", qArtist: "Sniper", title: "Gravé dans la roche", year: "2003", genre: "Rap FR", startSec: 20, chorusSec: 56 },
+      { dec: "Rap français", artist: "Diam's feat. Vitaa", qArtist: "Diam's", title: "Confessions nocturnes", year: "2006", genre: "Rap FR / R&B", altQuery: "Confessions nocturnes Diams Vitaa", startSec: 28, chorusSec: 76, note: "Intro dialoguée : vérifie le minutage du refrain avec 📍." },
+      { dec: "Rap français", artist: "Soprano", qArtist: "Soprano", title: "À la bien", year: "2007", genre: "Rap FR", startSec: 18, chorusSec: 46 },
       { dec: "Rap français", artist: "Sexion d'Assaut", qArtist: "Sexion d'Assaut", title: "Désolé", year: "2010", genre: "Rap FR", startSec: 16, chorusSec: 48 },
+      { dec: "Rap français", artist: "Orelsan", qArtist: "Orelsan", title: "La Terre est ronde", year: "2011", genre: "Rap FR", startSec: 16, chorusSec: 44 },
       { dec: "Rap français", artist: "Nekfeu", qArtist: "Nekfeu", title: "On verra", year: "2015", genre: "Rap FR", startSec: 16, chorusSec: 48 },
       { dec: "Rap français", artist: "Booba", qArtist: "Booba", title: "DKR", year: "2016", genre: "Rap FR", startSec: 14, chorusSec: 42 },
+      { dec: "Rap français", artist: "Jul", qArtist: "Jul", title: "Tchikita", year: "2016", genre: "Rap FR", startSec: 16, chorusSec: 44 },
       { dec: "Rap français", artist: "Damso", qArtist: "Damso", title: "Macarena", year: "2017", genre: "Rap FR", altQuery: "Macarena Damso", startSec: 18, chorusSec: 52, note: "Vérifie le minutage du refrain avec 📍 pour éviter les couplets un peu crus." },
+      { dec: "Rap français", artist: "Niska", qArtist: "Niska", title: "Réseaux", year: "2017", genre: "Rap FR", startSec: 16, chorusSec: 44 },
+      { dec: "Rap français", artist: "Bigflo & Oli", qArtist: "Bigflo & Oli", title: "Dommage", year: "2017", genre: "Rap FR", startSec: 14, chorusSec: 48 },
       { dec: "Rap français", artist: "PNL", qArtist: "PNL", title: "Au DD", year: "2019", genre: "Rap FR / Cloud rap", startSec: 22, chorusSec: 64 },
-      { dec: "Rap français", artist: "Ninho", qArtist: "Ninho", title: "Lettre à une femme", year: "2020", genre: "Rap FR", startSec: 18, chorusSec: 52 }
+      { dec: "Rap français", artist: "Ninho", qArtist: "Ninho", title: "Lettre à une femme", year: "2020", genre: "Rap FR", startSec: 18, chorusSec: 52 },
+      { dec: "Rap français", artist: "SDM", qArtist: "SDM", title: "Bolide allemand", year: "2022", genre: "Rap FR", startSec: 14, chorusSec: 42, note: "Vérifie le minutage du refrain avec 📍 si besoin pour un public familial." }
     ];
 
     // =========================================================================
@@ -1105,8 +1115,8 @@
       expires: "bt2026_expires_at",
       verifier: "bt2026_pkce_verifier",
       oauthState: "bt2026_oauth_state",
-      cache: "bt2026_track_cache_v2",
-      overrides: "bt2026_track_overrides_v2",
+      cache: "bt2026_track_cache_v3",
+      overrides: "bt2026_track_overrides_v3",
       game: "bt2026_game_state"
     };
 
@@ -1768,7 +1778,7 @@
       try {
         const meta = await resolveTrack(idx);
         if (myGen !== playGen) return;
-        if (!meta) throw new Error("Titre introuvable. Ouvre « Préparer les 50 titres » pour mettre un lien manuel.");
+        if (!meta) throw new Error("Titre introuvable. Ouvre « Préparer les 60 titres » pour mettre un lien manuel.");
         currentTrackMeta = meta;
         liveDurMs = meta.durationMs || liveDurMs;
         const startSec = getMysteryStartSec(idx, meta);
@@ -1950,7 +1960,7 @@
         (newIdx === game.index + 1 && [10, 20, 30, 40].includes(newIdx)) ||
         newIdx >= TRACKS.length
       );
-      const shouldAutoPlay = autoPlay && !willShowOverlay && newIdx >= 0 && newIdx < TRACKS.length && (newIdx % 10 !== 0);
+      const shouldAutoPlay = autoPlay && !willShowOverlay && newIdx >= 0 && newIdx < TRACKS.length && ![0, 10, 20, 30, 40].includes(newIdx);
 
       if (shouldAutoPlay) {
         if (player?.activateElement) { try { player.activateElement(); } catch {} }
@@ -1983,8 +1993,9 @@
     function renderTrack() {
       const idx = game.index;
       const t = TRACKS[idx];
-      const round = Math.floor(idx / 10) + 1;
-      const inRound = (idx % 10) + 1;
+      const round = idx < 40 ? Math.floor(idx / 10) + 1 : 5;
+      const inRound = idx < 40 ? (idx % 10) + 1 : (idx - 40) + 1;
+      const roundTotal = idx < 40 ? 10 : TRACKS.length - 40;
 
       revealed = false;
       mysteryStarted = false;
@@ -1993,7 +2004,7 @@
       applyCover("");
 
       $("decade-badge").textContent = `Manche ${round} · ${t.dec}`;
-      $("counter-label").textContent = `Titre ${inRound} / 10 (Total ${idx + 1} / ${TRACKS.length})`;
+      $("counter-label").textContent = `Titre ${inRound} / ${roundTotal} (Total ${idx + 1} / ${TRACKS.length})`;
       $("progress-fill").style.width = `${((idx + 1) / TRACKS.length) * 100}%`;
 
       $("mystery-box").classList.remove("hidden");
@@ -2042,7 +2053,7 @@
         $("ov-replay").onclick = () => goToTrack(game.index, true);
       } else {
         $("ov-title").textContent = "🎉 Podium final — Bonne année !";
-        $("ov-sub").textContent = "Les 50 titres sont terminés. Bravo à toute la famille !";
+        $("ov-sub").textContent = "Les 60 titres sont terminés. Bravo à toute la famille !";
         $("ov-action").textContent = "Recommencer une partie";
         $("ov-action").onclick = () => {
           game.index = 0;
@@ -2052,7 +2063,7 @@
           renderTeams();
           goToTrack(0, true);
         };
-        $("ov-replay").onclick = () => goToTrack(49, true);
+        $("ov-replay").onclick = () => goToTrack(TRACKS.length - 1, true);
         launchConfetti();
       }
     }
